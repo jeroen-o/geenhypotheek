@@ -19,7 +19,7 @@ for m in re.finditer(r'^   (\{(?:u:"[^"]*",)?t:".*\}),?$', src, flags=re.M):
 assert len(OPT) == 20, len(OPT)
 LABEL = {"kopen":"Woning kopen","overwaarde":"Overwaarde","blijven":"Blijven wonen","afgewezen":"Na afwijzing","zzp":"Ondernemer","bkr":"BKR","senior":"Senioren"}
 FAQ = [(html.unescape(q), strip_meer(a)) for q, a in re.findall(r'<details(?: open)?><summary>(.*?)</summary><p>(.*?)</p></details>', src)]
-assert len(FAQ) == 40, len(FAQ)
+assert len(FAQ) == 41, len(FAQ)
 def faq(prefix):
     r = [x for x in FAQ if x[0].startswith(prefix)]
     assert len(r) == 1, prefix
@@ -52,7 +52,7 @@ O = [
  ("erfpacht","verkoop van de grond met erfpacht","Erfpacht: de grond verkopen en terugkrijgen in erfpacht","Erfpacht: grond verkopen, canon en financiering","Je verkoopt de grond onder je woning en krijgt die in erfpacht terug. Lees hoe het werkt, wat de canon kost en wat het betekent voor je hypotheek.",["Wat is erfpacht"]),
  ("opeethypotheek","een opeethypotheek","Opeethypotheek: overwaarde opnemen zonder maandlasten","Opeethypotheek: hoe werkt het en wat zijn de risico's?","Met een opeethypotheek neem je overwaarde op zonder maandlasten. Lees hoe het werkt, wat het kost, welke vormen er zijn en wat het betekent voor je erfenis.",["Wat is een opeethypotheek?"]),
  ("overbruggingsfinanciering","een overbruggingsfinanciering","Overbruggingsfinanciering: kopen voordat je huis verkocht is","Overbruggingsfinanciering: uitleg en risico's","Met een overbruggingsfinanciering gebruik je de overwaarde van je huidige woning voor je nieuwe huis. Lees hoe het werkt en wat de risico's zijn.",[]),
- ("huurkoop","huurkoop","Huurkoop van een woning: betalen in termijnen","Huurkoop van een woning: hoe werkt het?","Bij huurkoop betaal je de koopsom van een woning in termijnen en word je later eigenaar. Lees hoe het wettelijk geregeld is en waar je op moet letten.",[]),
+ ("huurkoop","huurkoop","Huurkoop van een woning: betalen in termijnen","Huurkoop van een woning: hoe werkt het?","Bij huurkoop betaal je de koopsom van een woning in termijnen en word je later eigenaar. Lees hoe het wettelijk geregeld is, wat het kost en wat de risico's zijn.",["Wat is huurkoop van een woning?"]),
  ("koopregelingen","een koopregeling","Koopregelingen met korting: Koopstart, Koopgarant en meer","Koopstart, Koopgarant en andere koopregelingen","Koopregelingen zoals Koopstart en Koopgarant verlagen het bedrag dat je zelf moet financieren. Lees hoe ze werken en wat je bij verkoop afrekent.",[]),
  ("zakelijke-financiering-woning-onderpand","een zakelijke financiering met je woning als onderpand","Zakelijke financiering met je woning als onderpand","Zakelijke lening met eigen woning als onderpand","Als ondernemer kun je de overwaarde van je woning gebruiken als zekerheid voor een zakelijke lening. Lees hoe het werkt en wat je risico is.",[]),
 ]
