@@ -88,7 +88,7 @@ ORG = {"@type":"Organization","@id":BASE+"/#organisatie","name":"GeenHypotheek.n
 def pagina(slug, title, desc, h1, intro, body, vragen, kruimel=True):
     url = "%s/%s/" % (BASE, slug)
     graph = [ORG,
-      {"@type":"Article","@id":url+"#artikel","headline":h1,"description":desc,"inLanguage":"nl-NL","datePublished":DATUM_ISO,"dateModified":DATUM_ISO,"mainEntityOfPage":url,"image":BASE+"/og-image.jpg","author":{"@id":BASE+"/#organisatie"},"publisher":{"@id":BASE+"/#organisatie"}},
+      {"@type":"Article","@id":url+"#artikel","headline":h1,"description":desc,"inLanguage":"nl-NL","datePublished":DATUM_ISO,"dateModified":DATUM_ISO,"mainEntityOfPage":url,"image":BASE+"/og-geenhypotheek.jpg","author":{"@id":BASE+"/#organisatie"},"publisher":{"@id":BASE+"/#organisatie"}},
       {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE+"/"}]+([{"@type":"ListItem","position":2,"name":"Onderwerpen","item":BASE+"/onderwerpen/"},{"@type":"ListItem","position":3,"name":h1,"item":url}] if kruimel else [{"@type":"ListItem","position":2,"name":h1,"item":url}])}]
     if vragen:
         graph.append({"@type":"FAQPage","@id":url+"#faq","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":tekst(a)}} for q, a in vragen]})
@@ -117,7 +117,7 @@ def pagina(slug, title, desc, h1, intro, body, vragen, kruimel=True):
 <meta property="og:site_name" content="GeenHypotheek.nl">
 <meta property="og:title" content="{e(h1)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{BASE}/og-image.jpg">
+<meta property="og:image" content="{BASE}/og-geenhypotheek.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
