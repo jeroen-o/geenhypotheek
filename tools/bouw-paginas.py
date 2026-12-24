@@ -18,7 +18,7 @@ for m in re.finditer(r'^   (\{(?:u:"[^"]*",)?t:".*\}),?$', src, flags=re.M):
 assert len(OPT) == 20, len(OPT)
 LABEL = {"kopen":"Woning kopen","overwaarde":"Overwaarde","blijven":"Blijven wonen","afgewezen":"Na afwijzing","zzp":"Ondernemer","bkr":"BKR","senior":"Senioren"}
 FAQ = [(html.unescape(q), strip_meer(a)) for q, a in re.findall(r'<details(?: open)?><summary>(.*?)</summary><p>(.*?)</p></details>', src)]
-assert len(FAQ) == 38, len(FAQ)
+assert len(FAQ) == 39, len(FAQ)
 def faq(prefix):
     r = [x for x in FAQ if x[0].startswith(prefix)]
     assert len(r) == 1, prefix
@@ -46,7 +46,7 @@ O = [
  ("kangoeroewoning","een kangoeroewoning","Kangoeroewoning en kangoeroehypotheek","Kangoeroewoning en kangoeroehypotheek: uitleg","Twee huishoudens in één woning met een gezamenlijke hypotheek. Lees wat een kangoeroewoning en kangoeroehypotheek zijn en waar je op moet letten.",["Wat zijn een kangoeroewoning"]),
  ("samen-kopen","samen kopen","Samen een huis kopen met vrienden of familie","Samen een huis kopen met vrienden of familie","Je hoeft geen partners te zijn om samen een huis te kopen. Lees hoe de hypotheek werkt, wie aansprakelijk is en wat je bij de notaris vastlegt.",["Kan ik samen met vrienden of familie"]),
  ("borg-staan-en-mee-tekenen","borg staan of mee-tekenen","Borg staan of mee-tekenen voor een hypotheek","Borg staan of mee-tekenen voor een hypotheek","Kan een ouder borg staan of mee-tekenen voor jouw hypotheek? Lees het verschil, de gevolgen voor de garantsteller en waar je op moet letten.",["Kan iemand borg staan","Hoe werkt mee-tekenen"]),
- ("verkoop-en-terughuur","verkoop en terughuur","Verkoop en terughuur: je huis verkopen en blijven wonen","Verkoop en terughuur: huis verkopen en blijven wonen","Bij verkoop en terughuur verkoop je je woning aan een investeerder en huur je hem terug. Lees hoe het werkt en welke risico's erbij horen.",[]),
+ ("verkoop-en-terughuur","verkoop en terughuur","Verkoop en terughuur: je huis verkopen en blijven wonen","Verkoop en terughuur: huis verkopen en blijven wonen","Bij verkoop en terughuur verkoop je je woning aan een investeerder en huur je hem terug. Lees wat het oplevert, wat je rechten zijn en welke risico's er zijn.",["Wat is verkoop en terughuur?"]),
  ("deelverkoop","deelverkoop","Deelverkoop: een deel van je woning verkopen en blijven wonen","Deelverkoop van je woning: uitleg, kosten en risico's","Met deelverkoop verkoop je een deel van je woning aan een investeerder en blijf je er wonen. Lees hoe het werkt, wat het kost en hoe de afrekening gaat.",["Wat is deelverkoop?"]),
  ("erfpacht","verkoop van de grond met erfpacht","Grond verkopen en terug in erfpacht","Grond verkopen en terug in erfpacht: zo werkt het","Je verkoopt de grond onder je woning en krijgt die in erfpacht terug. Lees hoe het werkt, wat de canon is en wat het betekent voor je hypotheek.",[]),
  ("opeethypotheek","een opeethypotheek","Opeethypotheek: overwaarde opnemen zonder maandlasten","Opeethypotheek: hoe werkt het en wat zijn de risico's?","Met een opeethypotheek neem je overwaarde op zonder maandlasten. Lees hoe het werkt, wat het kost, welke vormen er zijn en wat het betekent voor je erfenis.",["Wat is een opeethypotheek?"]),
