@@ -18,7 +18,7 @@ for m in re.finditer(r'^   (\{(?:u:"[^"]*",)?t:".*\}),?$', src, flags=re.M):
 assert len(OPT) == 20, len(OPT)
 LABEL = {"kopen":"Woning kopen","overwaarde":"Overwaarde","blijven":"Blijven wonen","afgewezen":"Na afwijzing","zzp":"Ondernemer","bkr":"BKR","senior":"Senioren"}
 FAQ = [(html.unescape(q), strip_meer(a)) for q, a in re.findall(r'<details(?: open)?><summary>(.*?)</summary><p>(.*?)</p></details>', src)]
-assert len(FAQ) == 32, len(FAQ)
+assert len(FAQ) == 33, len(FAQ)
 def faq(prefix):
     r = [x for x in FAQ if x[0].startswith(prefix)]
     assert len(r) == 1, prefix
@@ -73,6 +73,7 @@ S = [
  ("verduurzamen-zonder-hypotheek","Verduurzamen zonder je hypotheek te verhogen","Woning verduurzamen zonder hogere hypotheek","Isolatie, een warmtepomp of zonnepanelen financieren zonder je hypotheek te verhogen: lees welke leningen en subsidies er zijn.",["Kan ik verduurzamen"],[5],"Opties die kunnen helpen",None,None,["uitbouw-financieren-zonder-hypotheek"]),
  ("werkgeverslening","Werkgeverslening voor een woning","Werkgeverslening voor je woning: hoe werkt het?","Kan je werkgever je een lening geven voor een woning? Lees hoe een werkgeverslening werkt en waar je fiscaal op moet letten.",["Kan mijn werkgever"],[2],"Vergelijkbare optie",None,None,["alternatieven-voor-een-hypotheek"]),
  ("bijzondere-woning-financieren","Een woonboot, recreatiewoning of woon-werkpand financieren","Woonboot, recreatiewoning of woon-werkpand financieren","Een woonboot, recreatiewoning of woon-werkpand financieren kan, maar bij minder geldverstrekkers. Lees waar je rekening mee moet houden.",["Kan ik een woonboot"],[0,1],"Opties die kunnen helpen",None,None,["alternatieven-voor-een-hypotheek"]),
+ ("starterslening","Starterslening: extra lenen als starter via je gemeente","Starterslening: voorwaarden, aanvragen en risico's","Met de Starterslening van SVn en je gemeente overbrug je het verschil tussen koopprijs en maximale hypotheek. Lees hoe het werkt en wie in aanmerking komt.",["Wat is een Starterslening?"],[5,18,2,11],"Andere opties voor starters",None,None,["hypotheek-afgewezen","alternatieven-voor-een-hypotheek"]),
  ("kosten","Wat kost advies via GeenHypotheek.nl?","Kosten van advies via GeenHypotheek.nl","Het eerste korte gesprek is gratis. De intake van je dossier kost € 695,-. Daarbovenop komen advies- en bemiddelingskosten. Lees hoe het werkt.",["Wat kost het?","Wie geeft het advies?"],[],None,"kosten","Zo zijn de kosten opgebouwd",["hypotheek-afgewezen","alternatieven-voor-een-hypotheek"]),
 ]
 TITEL = {o[0]: o[2] for o in O}; TITEL.update({s[0]: s[1] for s in S})
@@ -185,7 +186,7 @@ for i, (slug, naam, h1, title, desc, fq) in enumerate(O):
         vragen.append((kop, tx))
         body += '  <h2>%s</h2>\n  %s\n' % (html.escape(kop), tx)
     assert vragen, slug
-    rel = [TAGPAGINA[t] for t in o["tags"] if t in TAGPAGINA] + ["alternatieven-voor-een-hypotheek"]
+    rel = (["starterslening"] if slug in ("svn-lening", "koopregelingen") else []) + [TAGPAGINA[t] for t in o["tags"] if t in TAGPAGINA] + ["alternatieven-voor-een-hypotheek"]
     body += '  <h2>Verwante onderwerpen</h2>\n  %s\n' % links(rel)
     schrijf(slug, pagina(slug, title, desc, h1, intro, body, vragen))
 
@@ -196,6 +197,9 @@ for slug, h1, title, desc, fq, opts, optkop, sec, seckop, rel in S:
     body = ''
     for q, a in vragen:
         body += '  <h2>%s</h2>\n  <p>%s</p>\n' % (html.escape(q), lokaal(a))
+    for kop, tx in EXTRA.get(slug, []):
+        vragen.append((kop, tx))
+        body += '  <h2>%s</h2>\n  %s\n' % (html.escape(kop), tx)
     if sec:
         body += '  <h2>%s</h2>\n  <div class="blok">\n%s\n  </div>\n' % (html.escape(seckop), lokaal(sectie(sec)).replace('<h3>Goed om te weten</h3>', '<h3>Goed om te weten over de kosten</h3>'))
     if slug == "overwaarde-opnemen":
@@ -209,7 +213,7 @@ for slug, h1, title, desc, fq, opts, optkop, sec, seckop, rel in S:
 body = '  <h2>Financieringsopties</h2>\n  <div class="rels">%s</div>\n  <h2>Situaties en vragen</h2>\n  <div class="rels">%s</div>\n' % (
     ''.join(kaart(i) for i in range(20)),
     ''.join('<a class="rel" href="/%s/"><b>%s</b><span>%s</span></a>' % (s[0], html.escape(s[1]), html.escape(s[3])) for s in S))
-schrijf("onderwerpen", pagina("onderwerpen", "Alle onderwerpen over alternatief financieren", "Overzicht van alle onderwerpen op GeenHypotheek.nl: 20 financieringsopties en 15 situaties, van hypotheek afgewezen tot overwaarde opnemen.", "Alle onderwerpen", '<p class="lead">Alle financieringsopties en situaties op een rij. Elke pagina legt uit hoe het werkt, voor wie het kan passen en waar je op moet letten.</p>', body, [], kruimel=False))
+schrijf("onderwerpen", pagina("onderwerpen", "Alle onderwerpen over alternatief financieren", "Overzicht van alle onderwerpen op GeenHypotheek.nl: %d financieringsopties en %d situaties, van hypotheek afgewezen tot overwaarde opnemen." % (len(O), len(S)), "Alle onderwerpen", '<p class="lead">Alle financieringsopties en situaties op een rij. Elke pagina legt uit hoe het werkt, voor wie het kan passen en waar je op moet letten.</p>', body, [], kruimel=False))
 
 # ---------- site.css ----------
 css_sub = css.replace('url(fonts/', 'url(/fonts/') + '''
