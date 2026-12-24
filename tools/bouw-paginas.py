@@ -18,7 +18,7 @@ for m in re.finditer(r'^   (\{(?:u:"[^"]*",)?t:".*\}),?$', src, flags=re.M):
 assert len(OPT) == 20, len(OPT)
 LABEL = {"kopen":"Woning kopen","overwaarde":"Overwaarde","blijven":"Blijven wonen","afgewezen":"Na afwijzing","zzp":"Ondernemer","bkr":"BKR","senior":"Senioren"}
 FAQ = [(html.unescape(q), strip_meer(a)) for q, a in re.findall(r'<details(?: open)?><summary>(.*?)</summary><p>(.*?)</p></details>', src)]
-assert len(FAQ) == 35, len(FAQ)
+assert len(FAQ) == 36, len(FAQ)
 def faq(prefix):
     r = [x for x in FAQ if x[0].startswith(prefix)]
     assert len(r) == 1, prefix
@@ -49,7 +49,7 @@ O = [
  ("verkoop-en-terughuur","verkoop en terughuur","Verkoop en terughuur: je huis verkopen en blijven wonen","Verkoop en terughuur: huis verkopen en blijven wonen","Bij verkoop en terughuur verkoop je je woning aan een investeerder en huur je hem terug. Lees hoe het werkt en welke risico's erbij horen.",[]),
  ("deelverkoop","deelverkoop","Deelverkoop: een deel van je woning verkopen en blijven wonen","Deelverkoop van je woning: uitleg en kosten","Met deelverkoop verkoop je een deel van je woning aan een investeerder en blijf je er wonen. Lees hoe het werkt, wat het kost en waar je op let.",[]),
  ("erfpacht","verkoop van de grond met erfpacht","Grond verkopen en terug in erfpacht","Grond verkopen en terug in erfpacht: zo werkt het","Je verkoopt de grond onder je woning en krijgt die in erfpacht terug. Lees hoe het werkt, wat de canon is en wat het betekent voor je hypotheek.",[]),
- ("overwaarde-opnemen-zonder-maandlasten","een opeethypotheek","Overwaarde opnemen zonder maandlasten (opeethypotheek)","Opeethypotheek: overwaarde opnemen zonder maandlasten","Met een opeet- of verzilverhypotheek neem je overwaarde op zonder maandlasten. Lees hoe de rente wordt bijgeschreven en wat dat betekent voor later.",[]),
+ ("opeethypotheek","een opeethypotheek","Opeethypotheek: overwaarde opnemen zonder maandlasten","Opeethypotheek: hoe werkt het en wat zijn de risico's?","Met een opeethypotheek neem je overwaarde op zonder maandlasten. Lees hoe het werkt, wat het kost, welke vormen er zijn en wat het betekent voor je erfenis.",["Wat is een opeethypotheek?"]),
  ("overbruggingsfinanciering","een overbruggingsfinanciering","Overbruggingsfinanciering: kopen voordat je huis verkocht is","Overbruggingsfinanciering: uitleg en risico's","Met een overbruggingsfinanciering gebruik je de overwaarde van je huidige woning voor je nieuwe huis. Lees hoe het werkt en wat de risico's zijn.",[]),
  ("huurkoop","huurkoop","Huurkoop van een woning: betalen in termijnen","Huurkoop van een woning: hoe werkt het?","Bij huurkoop betaal je de koopsom van een woning in termijnen en word je later eigenaar. Lees hoe het wettelijk geregeld is en waar je op moet letten.",[]),
  ("koopregelingen","een koopregeling","Koopregelingen met korting: Koopstart, Koopgarant en meer","Koopstart, Koopgarant en andere koopregelingen","Koopregelingen zoals Koopstart en Koopgarant verlagen het bedrag dat je zelf moet financieren. Lees hoe ze werken en wat je bij verkoop afrekent.",[]),
@@ -188,7 +188,7 @@ for i, (slug, naam, h1, title, desc, fq) in enumerate(O):
         vragen.append((kop, tx))
         body += '  <h2>%s</h2>\n  %s\n' % (html.escape(kop), tx)
     assert vragen, slug
-    rel = (["starterslening"] if slug in ("svn-lening", "koopregelingen") else []) + (["verzilverlening"] if slug in ("svn-lening", "woning-levensloopbestendig-maken", "overwaarde-opnemen-zonder-maandlasten") else []) + (["blijverslening"] if slug in ("svn-lening", "woning-levensloopbestendig-maken", "mantelzorgwoning") else []) + [TAGPAGINA[t] for t in o["tags"] if t in TAGPAGINA] + ["alternatieven-voor-een-hypotheek"]
+    rel = (["starterslening"] if slug in ("svn-lening", "koopregelingen") else []) + (["verzilverlening"] if slug in ("svn-lening", "woning-levensloopbestendig-maken", "opeethypotheek") else []) + (["blijverslening"] if slug in ("svn-lening", "woning-levensloopbestendig-maken", "mantelzorgwoning") else []) + [TAGPAGINA[t] for t in o["tags"] if t in TAGPAGINA] + ["alternatieven-voor-een-hypotheek"]
     body += '  <h2>Verwante onderwerpen</h2>\n  %s\n' % links(rel)
     schrijf(slug, pagina(slug, title, desc, h1, intro, body, vragen))
 
@@ -210,6 +210,11 @@ for slug, h1, title, desc, fq, opts, optkop, sec, seckop, rel in S:
         body += '  <h2>%s</h2>\n  <div class="rels">%s</div>\n' % (html.escape(optkop), ''.join(kaart(i) for i in opts))
     body += '  <h2>Verwante onderwerpen</h2>\n  %s\n' % links(rel)
     schrijf(slug, pagina(slug, title, desc, h1, intro, body, vragen))
+
+# oud adres verwijst door naar de nieuwe pagina
+OUD = {"overwaarde-opnemen-zonder-maandlasten": "opeethypotheek"}
+for oud, nieuw in OUD.items():
+    schrijf(oud, '<!DOCTYPE html>\n<html lang="nl"><head><meta charset="utf-8"><title>%s | GeenHypotheek.nl</title><link rel="canonical" href="%s/%s/"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url=/%s/"></head><body><p>Deze pagina is verhuisd naar <a href="/%s/">%s</a>.</p></body></html>\n' % (html.escape(TITEL[nieuw]), BASE, nieuw, nieuw, nieuw, html.escape(TITEL[nieuw])))
 
 # overzichtspagina
 body = '  <h2>Financieringsopties</h2>\n  <div class="rels">%s</div>\n  <h2>Situaties en vragen</h2>\n  <div class="rels">%s</div>\n' % (
