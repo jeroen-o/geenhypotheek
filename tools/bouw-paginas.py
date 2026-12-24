@@ -4,6 +4,7 @@ Gebruik: python3 tools/bouw-paginas.py   (vanuit de hoofdmap van de site)"""
 import re, json, html, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from teksten import EXTRA
+from vragen import VRAGEN
 
 BASE = "https://geenhypotheek.nl"
 DATUM, DATUM_ISO = "24 december 2026", "2026-12-24"
@@ -172,6 +173,9 @@ def kaart(i):
     return '<a class="rel" href="/%s/"><b>%s</b><span>%s</span></a>' % (o["u"], html.escape(o["t"]), html.escape(o["d"]))
 def links(slugs):
     return '<ul class="lijst">' + ''.join('<li><a href="/%s/">%s</a></li>' % (s, html.escape(TITEL[s])) for s in slugs) + '</ul>'
+def vraagknop(slug):
+    if slug not in VRAGEN: return ''
+    return '  <div class="vraagbox"><div><h2>20 vragen om te stellen</h2><p>Een vragenlijst over %s om mee te nemen naar je adviseur of de aanbieder. Te lezen, te printen en te downloaden.</p></div><a class="btn btn-green" href="/%s/20-vragen/">Bekijk de vragenlijst</a></div>\n' % (html.escape(VRAGEN[slug][0]), slug)
 def schrijf(slug, inhoud):
     os.makedirs(slug, exist_ok=True)
     open(os.path.join(slug, "index.html"), "w", encoding="utf-8").write(inhoud)
@@ -189,6 +193,7 @@ for i, (slug, naam, h1, title, desc, fq) in enumerate(O):
         vragen.append((kop, tx))
         body += '  <h2>%s</h2>\n  %s\n' % (html.escape(kop), tx)
     assert vragen, slug
+    body += vraagknop(slug)
     rel = (["starterslening"] if slug in ("svn-lening", "koopregelingen") else []) + (["verzilverlening"] if slug in ("svn-lening", "woning-levensloopbestendig-maken", "opeethypotheek") else []) + (["blijverslening"] if slug in ("svn-lening", "woning-levensloopbestendig-maken", "mantelzorgwoning") else []) + (["overwaardeconstructies"] if slug in ("opeethypotheek", "deelverkoop", "verkoop-en-terughuur", "omgekeerde-familiehypotheek", "erfpacht") else []) + [TAGPAGINA[t] for t in o["tags"] if t in TAGPAGINA] + ["alternatieven-voor-een-hypotheek"]
     body += '  <h2>Verwante onderwerpen</h2>\n  %s\n' % links(rel)
     schrijf(slug, pagina(slug, title, desc, h1, intro, body, vragen))
@@ -205,6 +210,7 @@ for slug, h1, title, desc, fq, opts, optkop, sec, seckop, rel in S:
         body += '  <h2>%s</h2>\n  %s\n' % (html.escape(kop), tx)
     if sec:
         body += '  <h2>%s</h2>\n  <div class="blok">\n%s\n  </div>\n' % (html.escape(seckop), lokaal(sectie(sec)).replace('<h3>Goed om te weten</h3>', '<h3>Goed om te weten over de kosten</h3>'))
+    body += vraagknop(slug)
     if slug == "overwaarde-opnemen":
         body += '  <p><a class="btn btn-ghost" href="/#overwaarde">Bereken je overwaarde</a></p>\n'
     if opts:
@@ -222,6 +228,115 @@ body = '  <h2>Financieringsopties</h2>\n  <div class="rels">%s</div>\n  <h2>Situ
     ''.join(kaart(i) for i in range(20)),
     ''.join('<a class="rel" href="/%s/"><b>%s</b><span>%s</span></a>' % (s[0], html.escape(s[1]), html.escape(s[3])) for s in S))
 schrijf("onderwerpen", pagina("onderwerpen", "Alle onderwerpen over alternatief financieren", "Overzicht van alle onderwerpen op GeenHypotheek.nl: %d financieringsopties en %d situaties, van hypotheek afgewezen tot overwaarde opnemen." % (len(O), len(S)), "Alle onderwerpen", '<p class="lead">Alle financieringsopties en situaties op een rij. Elke pagina legt uit hoe het werkt, voor wie het kan passen en waar je op moet letten.</p>', body, [], kruimel=False))
+
+# ---------- vragenlijsten ----------
+ALG = ["Is %s de beste oplossing voor mijn doel, of is er een eenvoudiger of goedkoper alternatief?",
+       "Wat zijn de totale kosten over de hele looptijd, inclusief advies, notaris en taxatie?",
+       "Wat betekent het voor mijn belasting (box 1 en box 3), mijn toeslagen en een eventuele eigen bijdrage voor zorg?",
+       "Wat gebeurt er bij overlijden, scheiding, werkloosheid of arbeidsongeschiktheid?",
+       "Kan ik later terug of eerder stoppen, en wat kost dat?",
+       "Staat de aanbieder of adviseur onder toezicht van de AFM, en welke vergunning heeft hij?",
+       "Staan alle afspraken op papier, en heb ik genoeg bedenktijd gehad voordat ik teken?"]
+VCSS = """@font-face{font-family:"Unbounded";src:url(/fonts/unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Encode Sans";src:url(/fonts/encode-sans.woff2) format("woff2");font-weight:100 900;font-stretch:75% 125%;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Encode Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:#1b3a57;background:#eef2f5;line-height:1.5;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:#1b3a57;text-underline-offset:3px}
+.balk{background:#fff;border-bottom:1px solid #d5dee6;position:sticky;top:0;z-index:2}
+.balk div{max-width:900px;margin:0 auto;padding:12px 24px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.balk span{margin-right:auto;font-weight:600}
+.btn{display:inline-block;border-radius:999px;padding:10px 20px;background:#1b3a57;color:#fff;text-decoration:none;font-weight:500;border:1.5px solid #1b3a57;font:inherit;cursor:pointer;white-space:nowrap}
+.btn.licht{background:#fff;color:#1b3a57}
+.vel{max-width:900px;margin:28px auto;background:#fff;border-radius:28px;padding:48px 56px;box-shadow:0 8px 30px rgba(27,58,87,.08)}
+.logo{display:flex;align-items:center;gap:12px;font-size:1.4rem;font-weight:300;line-height:1.1}
+.logo b{font-weight:700}.logo small{display:block;font-size:.72rem;font-weight:500;margin-top:3px}
+h1{font-family:"Unbounded","Arial Black",sans-serif;font-weight:800;font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.12;margin:32px 0 12px;hyphens:auto;overflow-wrap:break-word}
+.intro{margin:0 0 22px;max-width:700px}
+.velden{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;margin:0 0 8px;font-size:.95rem}
+.velden div{border-bottom:1px solid #9fb2c3;padding:14px 0 4px;color:#4d6377}
+h2{font-stretch:85%;font-weight:700;font-size:1.3rem;margin:30px 0 4px;padding-bottom:8px;border-bottom:3px solid #f5b841;break-after:avoid}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:34px 1fr;gap:0 10px;padding:14px 0 12px;border-bottom:1px solid #d5dee6;break-inside:avoid}
+li b{font-family:"Unbounded","Arial Black",sans-serif;font-size:.8rem;width:30px;height:30px;border-radius:50%;background:#f5b841;display:flex;align-items:center;justify-content:center}
+li p{margin:3px 0 0;font-weight:600}
+li i{grid-column:2;display:block;height:26px;border-bottom:1px dotted #9fb2c3}
+.voet{margin-top:28px;font-size:.88rem;color:#4d6377}
+.voet b{color:#1b3a57}
+@media (max-width:640px){.vel{margin:0;border-radius:0;padding:28px 20px}.velden{grid-template-columns:1fr}.balk span{display:none}}
+@media print{@page{margin:16mm}body{background:#fff;font-size:11.5pt}.balk{display:none}.vel{margin:0;padding:0;box-shadow:none;border-radius:0;max-width:none}li b{-webkit-print-color-adjust:exact;print-color-adjust:exact}h2{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{text-decoration:none}}
+"""
+def vragenpagina(slug):
+    naam, eigen = VRAGEN[slug]
+    assert len(eigen) == 13, slug
+    groepen = [("Past het bij mij?", [ALG[0] % naam] + eigen[0:4]),
+               ("Kosten en belasting", eigen[4:7] + ALG[1:3]),
+               ("Voorwaarden en risico's", eigen[7:12]),
+               ("Later en zekerheid", [eigen[12]] + ALG[3:7])]
+    assert sum(len(g[1]) for g in groepen) == 20
+    e = html.escape
+    h1 = "20 vragen over " + naam
+    desc = "De 20 vragen die je stelt voordat je kiest voor %s. Lees, print of download de vragenlijst." % naam
+    if len(desc) > 158: desc = "20 vragen over %s. Lees, print of download de vragenlijst." % naam
+    tt = h1[0].upper() + h1[1:]
+    tt = tt + " | GeenHypotheek.nl" if len(tt) <= 56 else tt
+    url = "%s/%s/20-vragen/" % (BASE, slug)
+    n = 0; lijst = ''
+    for kop, vr in groepen:
+        lijst += '<h2>%s</h2>\n<ol>\n' % e(kop)
+        for v in vr:
+            n += 1
+            lijst += '<li><b>%d</b><p>%s</p><i></i></li>\n' % (n, e(v))
+        lijst += '</ol>\n'
+    graph = [ORG, {"@type":"Article","headline":h1,"description":desc,"inLanguage":"nl-NL","datePublished":DATUM_ISO,"dateModified":DATUM_ISO,"mainEntityOfPage":url,"author":{"@id":BASE+"/#organisatie"},"publisher":{"@id":BASE+"/#organisatie"}},
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE+"/"},{"@type":"ListItem","position":2,"name":TITEL[slug],"item":"%s/%s/" % (BASE, slug)},{"@type":"ListItem","position":3,"name":h1,"item":url}]},
+      {"@type":"ItemList","name":h1,"numberOfItems":20,"itemListElement":[{"@type":"ListItem","position":i+1,"name":v} for i, v in enumerate([v for g in groepen for v in g[1]])]}]
+    return h1, desc, f"""<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(tt)}</title>
+<meta name="description" content="{e(desc)}">
+<meta name="robots" content="index,follow,max-snippet:-1">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#1b3a57">
+<meta property="og:type" content="article">
+<meta property="og:url" content="{url}">
+<meta property="og:site_name" content="GeenHypotheek.nl">
+<meta property="og:title" content="{e(h1[0].upper()+h1[1:])}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{BASE}/og-geenhypotheek.jpg">
+{ld({"@context":"https://schema.org","@graph":graph})}
+<style>
+{VCSS}</style>
+</head>
+<body>
+<div class="balk"><div>
+  <span>Vragenlijst</span>
+  <a class="btn licht" href="/{slug}/">Terug naar de uitleg</a>
+  <a class="btn licht" href="index.html" download="20-vragen-{slug}.html">Download</a>
+  <button class="btn" type="button" onclick="window.print()">Print of bewaar als PDF</button>
+</div></div>
+<main class="vel">
+  <div class="logo"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#1b3a57"/><path d="M11.5 23.5 24 12l12.5 11.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="m17.5 30.5 4.6 4.6 8.6-9.4" fill="none" stroke="#f5b841" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>GeenHypotheek</b>.nl<small>Ontdek je opties &amp; mogelijkheden</small></span></div>
+  <h1>{e(h1)}</h1>
+  <p class="intro">Stel deze vragen aan je adviseur of aan de aanbieder voordat je een beslissing neemt, en noteer de antwoorden. Krijg je op een vraag geen duidelijk antwoord, dan is dat een reden om door te vragen of bedenktijd te nemen.</p>
+  <div class="velden"><div>Datum gesprek:</div><div>Adviseur of aanbieder:</div></div>
+{lijst}  <p class="voet"><b>Goed om te weten.</b> Deze vragenlijst is algemene informatie en geen persoonlijk advies. GeenHypotheek.nl geeft zelf geen advies; dat doet uitsluitend een onafhankelijke Erkend Hypothecair Planner. Meer uitleg: <a href="{BASE}/{slug}/">geenhypotheek.nl/{slug}/</a>. Vragen? Bel 085 213 03 71 of mail info@n-fa.nl. Versie {DATUM}.</p>
+</main>
+</body>
+</html>
+"""
+VLIJST = []
+for slug in VRAGEN:
+    assert slug in TITEL, slug
+    h1, desc, inhoud = vragenpagina(slug)
+    schrijf(os.path.join(slug, "20-vragen"), inhoud)
+    VLIJST.append((slug, h1[0].upper() + h1[1:]))
+body = '  <div class="rels">%s</div>\n' % ''.join('<a class="rel" href="/%s/20-vragen/"><b>%s</b><span>Lees, print of download de vragenlijst.</span></a>' % (s_, html.escape(h)) for s_, h in VLIJST)
+schrijf("vragenlijsten", pagina("vragenlijsten", "Vragenlijsten: 20 vragen per oplossing", "Voor elke oplossing een vragenlijst met de 20 vragen die je stelt voordat je kiest. Lees, print of download ze en neem ze mee naar je adviseur.", "Vragenlijsten: 20 vragen per oplossing", '<p class="lead">Voor elke oplossing staan hier de 20 vragen die je stelt voordat je kiest. Je kunt elke lijst lezen, printen, als PDF bewaren en downloaden.</p>', body, [], kruimel=False))
 
 # ---------- site.css ----------
 css_sub = css.replace('url(fonts/', 'url(/fonts/') + '''
@@ -243,6 +358,8 @@ css_sub = css.replace('url(fonts/', 'url(/fonts/') + '''
 .rel:hover{border-color:var(--ink)}.rel b{display:block;font-stretch:85%;font-size:1.15rem;margin-bottom:4px}.rel span{color:var(--muted);font-size:.95rem;display:block}
 .lijst{padding-left:1.1em}
 .blok{margin-top:1em}
+.vraagbox{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:36px;border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:24px;padding:22px 26px;background:#fff}
+.vraagbox h2{margin:0 0 .2em;font-size:1.3rem}.vraagbox p{margin:0;max-width:520px}.tekst .vraagbox a.btn-green{color:#fff}
 .bijgewerkt{color:var(--muted);font-size:.92rem;margin-top:2.4em}
 .tekst .notice{margin:1em 0 0}
 .cta{margin-top:36px;border-radius:32px;padding:32px;background:linear-gradient(120deg,var(--blauw),var(--lav))}
@@ -252,7 +369,7 @@ css_sub = css.replace('url(fonts/', 'url(/fonts/') + '''
 open("site.css", "w", encoding="utf-8").write(css_sub)
 
 # ---------- sitemap, llms.txt ----------
-alle = ["onderwerpen"] + [s[0] for s in S] + [o[0] for o in O]
+alle = ["onderwerpen", "vragenlijsten"] + [s[0] for s in S] + [o[0] for o in O] + [v[0] + "/20-vragen" for v in VLIJST]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 sm += '  <url><loc>%s/</loc><lastmod>%s</lastmod></url>\n' % (BASE, DATUM_ISO)
 sm += ''.join('  <url><loc>%s/%s/</loc><lastmod>%s</lastmod></url>\n' % (BASE, s, DATUM_ISO) for s in alle)
@@ -262,6 +379,7 @@ ll = '# GeenHypotheek.nl\n\n> Nederlands informatieplatform over alternatieven v
 ll += 'Kosten: het eerste korte gesprek is gratis. De intake van een dossier kost € 695,- (geen btw) en is altijd verschuldigd, ook als er geen passende oplossing is. Daarbovenop komen advies- en bemiddelingskosten, die vooraf worden opgegeven.\n\nContact: Nobel financieel advies (Addy Nobel), 085 213 03 71, info@n-fa.nl.\n\nDe informatie is algemeen van aard en geen persoonlijk advies.\n\n'
 ll += '## Situaties en vragen\n\n' + ''.join('- [%s](%s/%s/): %s\n' % (s[1], BASE, s[0], s[3]) for s in S)
 ll += '\n## Financieringsopties\n\n' + ''.join('- [%s](%s/%s/): %s Let op: %s\n' % (OPT[i]["t"], BASE, o[0], OPT[i]["d"], OPT[i]["w"]) for i, o in enumerate(O))
+ll += '\n## Vragenlijsten (20 vragen per oplossing)\n\n' + ''.join('- [%s](%s/%s/20-vragen/)\n' % (h, BASE, s_) for s_, h in VLIJST)
 ll += '\n## Overig\n\n- [Alle onderwerpen](%s/onderwerpen/)\n- [Homepage met alle veelgestelde vragen](%s/)\n- [Privacyverklaring](%s/privacy.html)\n' % (BASE, BASE, BASE)
 open("llms.txt", "w", encoding="utf-8").write(ll)
 open("robots.txt", "w").write("User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: %s/sitemap.xml\n" % BASE)
