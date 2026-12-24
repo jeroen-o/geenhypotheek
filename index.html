@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeenHypotheek.nl – Ook als je geen standaard hypotheek kunt krijgen</title>
+<meta name="description" content="Krijg je geen hypotheek? GeenHypotheek.nl is specialist in alternatief financieren van de eigen woning: toch je woning financieren of je overwaarde opnemen.">
+<style>
+:root{
+  --navy:#0b2a4a; --blue:#0a66c2; --blue-d:#084f97; --sky:#eaf3fc; --green:#18a957; --green-d:#128a46;
+  --orange:#f59e0b; --ink:#1c2b3a; --muted:#5b6b7b; --line:#dbe4ee; --bg:#f5f8fb; --white:#fff;
+  --radius:10px; --shadow:0 2px 10px rgba(11,42,74,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.55;font-size:16px}
+a{color:var(--blue)}
+h1,h2,h3{color:var(--navy);line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(1.8rem,4vw,2.7rem)}
+h2{font-size:clamp(1.4rem,3vw,2rem)}
+h3{font-size:1.1rem}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.lead{color:var(--muted);font-size:1.08rem;max-width:720px}
+.btn{display:inline-block;border:0;border-radius:6px;padding:13px 22px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;transition:background .15s}
+.btn-green{background:var(--green);color:#fff}.btn-green:hover{background:var(--green-d)}
+.btn-ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}.btn-ghost:hover{background:var(--sky)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+/* topbar + header */
+.topbar{background:var(--navy);color:#cfe0f2;font-size:.85rem}
+.topbar .wrap{display:flex;gap:22px;justify-content:space-between;flex-wrap:wrap;padding-top:7px;padding-bottom:7px}
+.topbar span::before{content:"✓ ";color:#6ee7a0;font-weight:700}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.3rem;color:var(--navy);letter-spacing:-.3px}
+.logo b{color:var(--blue)}.logo small{color:var(--green);font-weight:800}
+nav{display:flex;align-items:center;gap:22px}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.97rem}
+nav a:hover{color:var(--blue)}
+nav .btn{padding:10px 16px;color:#fff}
+#menuBtn{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:1.2rem;cursor:pointer}
+
+/* hero */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#0e4a86 60%,var(--blue) 100%);color:#fff;padding:60px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.hero h1{color:#fff}
+.hero h1 em{font-style:normal;color:#7ee2a8}
+.hero p{font-size:1.12rem;color:#dbe9f7;max-width:560px}
+.checks{list-style:none;padding:0;margin:20px 0 26px}
+.checks li{padding-left:30px;position:relative;margin:8px 0}
+.checks li::before{content:"✓";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--green);color:#fff;font-size:.8rem;font-weight:700;display:grid;place-items:center}
+.card{background:#fff;color:var(--ink);border-radius:var(--radius);box-shadow:0 12px 34px rgba(0,0,0,.22);padding:26px}
+.card h2{font-size:1.25rem;margin-bottom:4px}
+.card p.sub{color:var(--muted);font-size:.93rem;margin:0 0 16px}
+.choice{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:13px 14px;margin-bottom:10px;font:inherit;font-weight:600;color:var(--navy);cursor:pointer}
+.choice:hover{border-color:var(--blue);background:var(--sky)}
+.choice i{font-style:normal;font-size:1.3rem}
+.choice span{flex:1}.choice::after{content:"›";color:var(--blue);font-size:1.4rem;line-height:1}
+.card .btn{width:100%;text-align:center;margin-top:6px}
+
+/* steps / usp */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.step .n{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:12px}
+.step p{margin:0;color:var(--muted)}
+.alt{background:var(--bg)}
+
+/* options */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;font-size:.93rem;color:var(--navy);cursor:pointer}
+.chip:hover{border-color:var(--blue)}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+#count{color:var(--muted);font-size:.93rem;margin:0 0 18px}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.opt{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;display:flex;flex-direction:column;border-top:4px solid var(--blue)}
+.opt .ico{font-size:1.7rem;margin-bottom:6px}
+.opt p{margin:0 0 12px;color:var(--muted);font-size:.96rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tag{background:var(--sky);color:var(--blue-d);border-radius:4px;padding:2px 8px;font-size:.78rem;font-weight:700}
+.warn{margin-top:auto;background:#fff8e6;border-left:3px solid var(--orange);padding:9px 11px;font-size:.87rem;color:#6b4a05;border-radius:0 6px 6px 0}
+.warn b{color:#553a00}
+.opt a{margin-top:14px;font-weight:700;text-decoration:none}
+.opt a:hover{text-decoration:underline}
+
+/* calc */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start;margin-top:26px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+label{display:block;font-weight:600;margin:0 0 6px;color:var(--navy);font-size:.95rem}
+.field{margin-bottom:16px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:6px;font:inherit;color:var(--ink);background:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(10,102,194,.15)}
+.euro{position:relative}.euro::before{content:"€";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600}
+.euro input{padding-left:30px;text-align:right;font-variant-numeric:tabular-nums}
+.result{background:var(--navy);color:#fff;border-radius:var(--radius);padding:26px}
+.result .big{font-size:2.2rem;font-weight:800;color:#7ee2a8;font-variant-numeric:tabular-nums;margin:4px 0 10px}
+.result p{color:#cfe0f2;margin:0 0 10px;font-size:.95rem}
+.bar{height:12px;background:rgba(255,255,255,.18);border-radius:6px;overflow:hidden;margin:14px 0 6px}
+.bar div{height:100%;background:var(--green);width:0;transition:width .3s}
+.result small{color:#a9c3de}
+
+/* faq */
+details{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;padding:0 18px}
+summary{cursor:pointer;font-weight:700;color:var(--navy);padding:15px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--blue);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 16px;color:var(--muted)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem;color:var(--muted)}
+.consent input{width:auto;margin-top:4px}
+#formMsg{display:none;background:#e8f8ef;border:1px solid #b6e6c9;color:#0f6b37;border-radius:8px;padding:14px;margin-top:14px}
+.todo{background:#fff3cd;border-radius:3px;padding:0 4px}
+
+.notice{background:#fff8e6;border:1px solid #f3d999;border-radius:8px;padding:16px 18px;color:#6b4a05;font-size:.93rem;margin-top:26px}
+footer{background:var(--navy);color:#b9cde2;padding:44px 0 22px;font-size:.92rem}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer h3{color:#fff;font-size:1rem}
+footer a{color:#b9cde2;text-decoration:none;display:block;margin:5px 0}
+footer a:hover{color:#fff}
+footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:28px;padding-top:16px;font-size:.84rem;color:#93adc8}
+
+@media (max-width:900px){
+  .hero .wrap,.calc,.contact,footer .cols{grid-template-columns:1fr}
+  .grid3,.options{grid-template-columns:1fr 1fr}
+  nav{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:16px 20px;border-bottom:1px solid var(--line);gap:14px}
+  nav.open{display:flex}
+  #menuBtn{display:block}
+}
+@media (max-width:600px){.grid3,.options,.row2{grid-template-columns:1fr}section{padding:40px 0}.topbar span:nth-child(n+2){display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span>Ook als je geen standaard hypotheek kunt krijgen</span>
+  <span>Vrijblijvende verkenning van je mogelijkheden</span>
+  <span>Alle opties naast elkaar, inclusief de risico's</span>
+</div></div>
+
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="GeenHypotheek.nl home">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#0a66c2"/><path d="M7 17 17 8l10 9v9a1 1 0 0 1-1 1h-5v-7h-8v7H8a1 1 0 0 1-1-1z" fill="#fff"/><circle cx="25" cy="9" r="5" fill="#18a957"/><path d="m22.7 9 1.6 1.6 3-3.2" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+    <span>Geen<b>Hypotheek</b><small>.nl</small></span>
+  </a>
+  <button id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav id="nav">
+    <a href="#opties">Alle opties</a>
+    <a href="#werkwijze">Zo werkt het</a>
+    <a href="#overwaarde">Overwaarde berekenen</a>
+    <a href="#faq">Veelgestelde vragen</a>
+    <a class="btn btn-green" href="#contact">Gratis verkenning</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Geen standaard hypotheek? <em>Er is meer mogelijk dan je denkt.</em></h1>
+    <p>Ook als je geen standaard hypotheek kunt krijgen, bieden wij je de mogelijkheid om alsnog de woning te financieren of je overwaarde op te nemen.</p>
+    <ul class="checks">
+      <li>Toch je woning financieren, ook na een afwijzing</li>
+      <li>Overwaarde opnemen en in je huis blijven wonen</li>
+      <li>Oplossingen voor ondernemers, senioren en bij een BKR-registratie</li>
+    </ul>
+    <a class="btn btn-green" href="#opties">Laat alle opties zien</a>
+  </div>
+  <div class="card">
+    <h2>Wat wil je bereiken?</h2>
+    <p class="sub">Kies je situatie en bekijk direct welke opties daarbij passen.</p>
+    <button class="choice" data-go="kopen"><i>🏠</i><span>Een woning kopen of financieren</span></button>
+    <button class="choice" data-go="overwaarde"><i>💶</i><span>Overwaarde opnemen</span></button>
+    <button class="choice" data-go="blijven"><i>🔑</i><span>Verkopen en blijven wonen</span></button>
+    <button class="choice" data-go="afgewezen"><i>🚫</i><span>Mijn hypotheek is afgewezen</span></button>
+    <button class="btn btn-ghost" data-go="alle">Laat alle opties zien</button>
+  </div>
+</div></div>
+
+<section id="werkwijze"><div class="wrap">
+  <h2>Specialist in alternatief financieren van de eigen woning</h2>
+  <p class="lead">Een afwijzing van de bank is niet altijd het einde. GeenHypotheek.nl zet de alternatieven voor je op een rij en kijkt welke bij jouw situatie passen.</p>
+  <div class="grid3">
+    <div class="step"><div class="n">1</div><h3>Vertel je situatie</h3><p>Wat wil je bereiken en waar loop je op vast? Inkomen, leeftijd, BKR of het type woning.</p></div>
+    <div class="step"><div class="n">2</div><h3>Wij tonen je opties</h3><p>Je ziet welke alternatieven er zijn, wat ze opleveren én wat de nadelen en risico's zijn.</p></div>
+    <div class="step"><div class="n">3</div><h3>Jij kiest</h3><p>Past er een oplossing, dan begeleiden wij het traject. Past er geen, dan zeggen we dat ook eerlijk.</p></div>
+  </div>
+</div></section>
+
+<section id="opties" class="alt"><div class="wrap">
+  <h2>Alle opties op een rij</h2>
+  <p class="lead">Filter op jouw situatie of bekijk alles. Bij elke optie staat ook waar je op moet letten.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filter opties"></div>
+  <p id="count" aria-live="polite"></p>
+  <div class="options" id="options"></div>
+  <div class="notice"><b>Goed om te weten.</b> Niet elke optie is voor iedereen beschikbaar of verstandig. Of een oplossing passend is, hangt af van je persoonlijke en financiële situatie. Deze pagina is algemene informatie en geen persoonlijk advies. Sommige oplossingen, zoals verkoop en terughuur, zijn geen financieel product en vallen daardoor niet of maar gedeeltelijk onder toezicht van de AFM.</div>
+</div></section>
+
+<section id="overwaarde"><div class="wrap">
+  <h2>Bereken je overwaarde</h2>
+  <p class="lead">Overwaarde is het verschil tussen de waarde van je woning en je resterende hypotheekschuld.</p>
+  <div class="calc">
+    <div class="panel">
+      <div class="field"><label for="waarde">Geschatte woningwaarde</label><div class="euro"><input id="waarde" inputmode="numeric" autocomplete="off" value="450.000"></div></div>
+      <div class="field"><label for="schuld">Resterende hypotheekschuld</label><div class="euro"><input id="schuld" inputmode="numeric" autocomplete="off" value="150.000"></div></div>
+      <p style="margin:0;color:var(--muted);font-size:.9rem">Gebruik bijvoorbeeld je WOZ-waarde of een recente taxatie als schatting.</p>
+    </div>
+    <div class="result">
+      <div>Jouw geschatte overwaarde</div>
+      <div class="big" id="ow">€ 300.000</div>
+      <div class="bar"><div id="owBar"></div></div>
+      <small id="owPct"></small>
+      <p style="margin-top:14px">Hoeveel je hiervan daadwerkelijk kunt opnemen verschilt per oplossing en aanbieder en is vrijwel altijd lager dan de volledige overwaarde.</p>
+      <a class="btn btn-green" href="#opties" data-go="overwaarde">Bekijk opties voor overwaarde</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq" class="alt"><div class="wrap" style="max-width:860px">
+  <h2>Veelgestelde vragen</h2>
+  <details><summary>Waarom krijg ik geen hypotheek?</summary><p>Veelvoorkomende redenen zijn een te laag of wisselend inkomen, een tijdelijk contract, ondernemerschap zonder voldoende jaarcijfers, een BKR-registratie, je leeftijd of een woning die de bank niet als onderpand accepteert. Bij elke reden horen andere alternatieven.</p></details>
+  <details><summary>Zijn alternatieve financieringen duurder dan een gewone hypotheek?</summary><p>Vaak wel. Partijen die meer risico accepteren, vragen daar meestal een hogere rente of vergoeding voor. Daarom is het belangrijk eerst te kijken of een reguliere hypotheek bij een andere geldverstrekker toch haalbaar is.</p></details>
+  <details><summary>Kan ik overwaarde opnemen zonder te verhuizen?</summary><p>Ja, dat kan op verschillende manieren, bijvoorbeeld met een opeethypotheek, deelverkoop, of verkoop en terughuur. De gevolgen verschillen sterk: bij sommige oplossingen blijf je eigenaar, bij andere word je huurder.</p></details>
+  <details><summary>Kan het ook met een BKR-registratie?</summary><p>Soms. Het hangt af van het soort registratie, of de achterstand is hersteld en hoe lang geleden dat is. Een lening moet altijd verantwoord zijn: als de lasten niet te dragen zijn, is financieren geen oplossing.</p></details>
+  <details><summary>Wat kost een verkenning?</summary><p>De eerste verkenning van je mogelijkheden is vrijblijvend. Voordat er kosten ontstaan, hoor je vooraf wat die zijn.</p></details>
+</div></section>
+
+<section id="contact"><div class="wrap contact">
+  <div>
+    <h2>Vraag een gratis verkenning aan</h2>
+    <p class="lead">Laat je gegevens achter en we nemen contact met je op om je mogelijkheden te bespreken.</p>
+    <ul class="checks" style="color:var(--ink)">
+      <li>Vrijblijvend en zonder verplichtingen</li>
+      <li>Eerlijk over voor- én nadelen</li>
+      <li>Persoonlijk contact met een specialist</li>
+    </ul>
+    <p><b>Liever direct contact?</b><br>Bel <span class="todo">[telefoonnummer]</span> of mail naar <a href="mailto:info@geenhypotheek.nl">info@geenhypotheek.nl</a></p>
+  </div>
+  <form class="panel" id="form" novalidate>
+    <div class="row2">
+      <div class="field"><label for="naam">Naam</label><input id="naam" required autocomplete="name"></div>
+      <div class="field"><label for="tel">Telefoonnummer</label><input id="tel" type="tel" required autocomplete="tel"></div>
+    </div>
+    <div class="field"><label for="mail">E-mailadres</label><input id="mail" type="email" required autocomplete="email"></div>
+    <div class="field"><label for="doel">Wat wil je bereiken?</label>
+      <select id="doel">
+        <option>Een woning kopen of financieren</option>
+        <option>Overwaarde opnemen</option>
+        <option>Verkopen en blijven wonen</option>
+        <option>Mijn hypotheek is afgewezen</option>
+        <option>Anders</option>
+      </select></div>
+    <div class="field"><label for="toel">Toelichting (optioneel)</label><textarea id="toel" rows="3"></textarea></div>
+    <div class="field"><label class="consent"><input type="checkbox" id="akk" required><span>Ik ga ermee akkoord dat GeenHypotheek.nl mijn gegevens gebruikt om contact met mij op te nemen over deze aanvraag.</span></label></div>
+    <button class="btn btn-green" type="submit" style="width:100%">Verstuur aanvraag</button>
+    <div id="formMsg" role="status"></div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div>
+      <h3>GeenHypotheek.nl</h3>
+      <p>Specialist op het gebied van alternatief financieren van de eigen woning. Kan de bank je geen hypotheek bieden? Er is meer mogelijk dan je denkt.</p>
+    </div>
+    <div>
+      <h3>Direct naar</h3>
+      <a href="#opties">Alle opties</a><a href="#werkwijze">Zo werkt het</a><a href="#overwaarde">Overwaarde berekenen</a><a href="#faq">Veelgestelde vragen</a>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <a href="mailto:info@geenhypotheek.nl">info@geenhypotheek.nl</a>
+      <span class="todo" style="color:#553a00">[telefoonnummer]</span><br>
+      <span class="todo" style="color:#553a00">[KvK-nummer] · [AFM-vergunningnummer]</span>
+    </div>
+  </div>
+  <div class="legal">
+    Let op! Geld lenen kost geld. De informatie op deze website is algemeen van aard en geen persoonlijk advies. Aan de berekening kunnen geen rechten worden ontleend.
+    <br>© <span id="jaar"></span> GeenHypotheek.nl · <span class="todo" style="color:#553a00">[privacyverklaring] · [dienstenwijzer] · [klachtenregeling/Kifid]</span>
+  </div>
+</div></footer>
+
+<script>
+(function(){
+  var FILTERS=[["alle","Alle opties"],["kopen","Woning kopen"],["overwaarde","Overwaarde opnemen"],["blijven","Verkopen en blijven wonen"],["afgewezen","Hypotheek afgewezen"],["zzp","Ondernemer / zzp"],["bkr","BKR-registratie"],["senior","Senioren"]];
+  var LABEL={kopen:"Woning kopen",overwaarde:"Overwaarde",blijven:"Blijven wonen",afgewezen:"Na afwijzing",zzp:"Ondernemer",bkr:"BKR",senior:"Senioren"};
+  var OPTIES=[
+   {i:"🏦",t:"Specialistische geldverstrekker",d:"Hypotheekverstrekkers die maatwerk leveren waar de grote banken nee zeggen, bijvoorbeeld bij wisselend inkomen, kort ondernemerschap of een herstelde betalingsachterstand.",tags:["kopen","afgewezen","zzp","bkr"],w:"De rente ligt doorgaans hoger dan bij een reguliere hypotheek."},
+   {i:"🤝",t:"Onderhandse lening van een investeerder",d:"Een particuliere of zakelijke investeerder verstrekt de lening met je woning als onderpand. Vaak sneller en flexibeler dan een bank.",tags:["kopen","overwaarde","afgewezen","zzp","bkr"],w:"Hogere rente en kosten, meestal een korte looptijd. Je hebt een plan nodig om de lening daarna af te lossen."},
+   {i:"👪",t:"Familiehypotheek",d:"Je leent (een deel van) het bedrag van ouders of andere familie. De voorwaarden spreek je onderling af en leg je vast.",tags:["kopen","overwaarde","afgewezen"],w:"Leg afspraken goed vast en hanteer een zakelijke rente vanwege de fiscale gevolgen. Houd rekening met familieverhoudingen."},
+   {i:"✍️",t:"Garantstelling of mee-tekenen",d:"Een ouder of ander familielid staat garant of tekent mee, waardoor de geldverstrekker meer zekerheid heeft en wel wil financieren.",tags:["kopen","afgewezen"],w:"De garantsteller is aansprakelijk als jij niet kunt betalen en kan daardoor zelf minder lenen."},
+   {i:"🔑",t:"Verkoop en terughuur",d:"Je verkoopt je woning aan een investeerder en huurt deze direct terug. De overwaarde komt vrij en je blijft in je eigen huis wonen.",tags:["overwaarde","blijven","senior","bkr"],w:"Je bent geen eigenaar meer, de verkoopprijs ligt vaak onder de marktwaarde en de huur kan stijgen. Valt grotendeels buiten AFM-toezicht."},
+   {i:"🧩",t:"Deelverkoop van je woning",d:"Je verkoopt een deel van je woning aan een investeerder en blijft er wonen. Je ontvangt geld zonder een nieuwe lening af te sluiten.",tags:["overwaarde","blijven","senior"],w:"Je betaalt een gebruiksvergoeding en deelt een toekomstige waardestijging met de investeerder."},
+   {i:"🌱",t:"Grond verkopen en terug in erfpacht",d:"Je verkoopt de grond onder je woning en krijgt deze in erfpacht terug. Je blijft eigenaar van de woning en hebt minder financiering nodig.",tags:["kopen","overwaarde"],w:"Je betaalt jaarlijks canon, die vaak wordt geïndexeerd. Erfpacht kan de verkoopbaarheid en financierbaarheid beïnvloeden."},
+   {i:"⏳",t:"Overwaarde opnemen zonder maandlasten",d:"Met een opeet- of verzilveroplossing neem je overwaarde op, in één keer of periodiek. De rente wordt bijgeschreven op de schuld.",tags:["overwaarde","senior"],w:"De schuld groeit door rente op rente, waardoor er later minder overwaarde of erfenis overblijft."},
+   {i:"🌉",t:"Overbruggingsfinanciering",d:"Tijdelijke financiering waarmee je de overwaarde van je huidige woning gebruikt voor de aankoop van een volgende, voordat de oude verkocht is.",tags:["kopen","overwaarde"],w:"Je hebt tijdelijk dubbele lasten. Valt de verkoopopbrengst tegen, dan houd je mogelijk een restschuld over."},
+   {i:"📆",t:"Huurkoop",d:"Je betaalt de koopsom in termijnen en wordt eigenaar zodra alles is betaald. Je woont er al wel vanaf het begin.",tags:["kopen","afgewezen","bkr"],w:"Je wordt pas later eigenaar en de totale kosten zijn vaak hoog. Huurkoop moet via de notaris worden vastgelegd."},
+   {i:"🏷️",t:"Koopregelingen met korting",d:"Regelingen zoals een starterslening, Koopstart of Koopgarant verlagen het bedrag dat je zelf moet financieren.",tags:["kopen"],w:"Alleen beschikbaar bij deelnemende gemeenten of aanbieders. Bij verkoop deel je vaak de waardeontwikkeling of geldt een terugkoopregeling."},
+   {i:"💼",t:"Zakelijke financiering met woning als onderpand",d:"Als ondernemer gebruik je de overwaarde van je woning als zekerheid voor een zakelijke lening, bijvoorbeeld voor een investering.",tags:["overwaarde","zzp"],w:"Je privéwoning staat garant voor een zakelijk risico en je hebt minder bescherming dan bij een consumentenlening."}
+  ];
+  var actief="alle", fEl=document.getElementById("filters"), oEl=document.getElementById("options"), cEl=document.getElementById("count");
+  function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+  function render(){
+    fEl.innerHTML=FILTERS.map(function(f){return '<button class="chip" data-f="'+f[0]+'" aria-pressed="'+(f[0]===actief)+'">'+f[1]+'</button>'}).join("");
+    var lijst=OPTIES.filter(function(o){return actief==="alle"||o.tags.indexOf(actief)>-1});
+    cEl.textContent=lijst.length+" van "+OPTIES.length+" opties"+(actief==="alle"?"":" passen bij deze situatie");
+    oEl.innerHTML=lijst.map(function(o){
+      return '<article class="opt"><div class="ico" aria-hidden="true">'+o.i+'</div><h3>'+esc(o.t)+'</h3><p>'+esc(o.d)+'</p><div class="tags">'+
+        o.tags.map(function(t){return '<span class="tag">'+LABEL[t]+'</span>'}).join("")+
+        '</div><div class="warn"><b>Let op:</b> '+esc(o.w)+'</div><a href="#contact" data-optie="'+esc(o.t)+'">Bespreek deze optie ›</a></article>';
+    }).join("");
+  }
+  function kies(f,scroll){actief=f;render();if(scroll)document.getElementById("opties").scrollIntoView()}
+  fEl.addEventListener("click",function(e){var b=e.target.closest("[data-f]");if(b)kies(b.dataset.f)});
+  document.addEventListener("click",function(e){
+    var g=e.target.closest("[data-go]");if(g){e.preventDefault();kies(g.dataset.go,true)}
+    var o=e.target.closest("[data-optie]");if(o){document.getElementById("toel").value="Ik wil graag meer weten over: "+o.dataset.optie}
+  });
+  render();
+
+  // menu
+  var mb=document.getElementById("menuBtn"),nav=document.getElementById("nav");
+  mb.addEventListener("click",function(){var open=nav.classList.toggle("open");mb.setAttribute("aria-expanded",open)});
+  nav.addEventListener("click",function(){nav.classList.remove("open");mb.setAttribute("aria-expanded",false)});
+
+  // overwaarde
+  function getal(el){return parseInt(el.value.replace(/\D/g,""),10)||0}
+  function nl(n){return n.toLocaleString("nl-NL")}
+  var w=document.getElementById("waarde"),s=document.getElementById("schuld");
+  function reken(){
+    var wa=getal(w),sc=getal(s),ow=Math.max(0,wa-sc),pct=wa>0?Math.min(100,ow/wa*100):0;
+    document.getElementById("ow").textContent="€ "+nl(ow);
+    document.getElementById("owBar").style.width=pct+"%";
+    document.getElementById("owPct").textContent=wa>0?(sc>wa?"Je schuld is hoger dan de woningwaarde: er is geen overwaarde.":pct.toLocaleString("nl-NL",{maximumFractionDigits:0})+"% van de woningwaarde is overwaarde"):"Vul een woningwaarde in";
+  }
+  [w,s].forEach(function(el){el.addEventListener("input",function(){var n=el.value.replace(/\D/g,"");el.value=n?nl(parseInt(n,10)):"";reken()})});
+  reken();
+
+  // formulier: geen backend, opent het e-mailprogramma van de bezoeker
+  var form=document.getElementById("form"),msg=document.getElementById("formMsg");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){form.reportValidity();return}
+    var v=function(id){return document.getElementById(id).value.trim()};
+    var body="Naam: "+v("naam")+"\nTelefoon: "+v("tel")+"\nE-mail: "+v("mail")+"\nDoel: "+v("doel")+"\n\nToelichting:\n"+v("toel");
+    msg.style.display="block";
+    msg.textContent="Je e-mailprogramma wordt geopend met je aanvraag. Verstuur de e-mail om de aanvraag af te ronden.";
+    window.location.href="mailto:info@geenhypotheek.nl?subject="+encodeURIComponent("Aanvraag verkenning via GeenHypotheek.nl")+"&body="+encodeURIComponent(body);
+  });
+  document.getElementById("jaar").textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
