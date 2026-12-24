@@ -4,159 +4,181 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GeenHypotheek.nl – Ook als je geen standaard hypotheek kunt krijgen</title>
+<link rel="canonical" href="https://geenhypotheek.nl/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23191a17'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='21' fill='%23f0cf6b'%3EG%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#f5f1e8">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://geenhypotheek.nl/">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="GeenHypotheek.nl – Ook als je geen standaard hypotheek kunt krijgen">
+<meta property="og:description" content="Specialist in alternatief financieren van de eigen woning: toch je woning financieren of je overwaarde opnemen.">
 <meta name="description" content="Krijg je geen hypotheek? GeenHypotheek.nl is specialist in alternatief financieren van de eigen woning: toch je woning financieren of je overwaarde opnemen.">
 <style>
 :root{
-  --navy:#0b2a4a; --blue:#0a66c2; --blue-d:#084f97; --sky:#eaf3fc; --green:#18a957; --green-d:#128a46;
-  --orange:#f59e0b; --ink:#1c2b3a; --muted:#5b6b7b; --line:#dbe4ee; --bg:#f5f8fb; --white:#fff;
-  --radius:10px; --shadow:0 2px 10px rgba(11,42,74,.08);
+  --paper:#f5f1e8; --navy:#191a17; --ink:#191a17; --muted:#5d5c54; --line:#d8d2c3; --bg:#ece6d8; --white:#fbf9f4;
+  --blue:#1f4d3a; --blue-d:#163a2b; --green:#1f4d3a; --green-d:#163a2b; --sky:#e3ecdf; --orange:#c8553d; --mark:#f0cf6b;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.55;font-size:16px}
-a{color:var(--blue)}
-h1,h2,h3{color:var(--navy);line-height:1.2;margin:0 0 .5em}
-h1{font-size:clamp(1.8rem,4vw,2.7rem)}
-h2{font-size:clamp(1.4rem,3vw,2rem)}
-h3{font-size:1.1rem}
-.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-section{padding:56px 0;scroll-margin-top:68px}
-.lead{color:var(--muted);font-size:1.08rem;max-width:720px}
-.btn{display:inline-block;border:0;border-radius:6px;padding:13px 22px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;transition:background .15s}
-.btn-green{background:var(--green);color:#fff}.btn-green:hover{background:var(--green-d)}
-.btn-ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}.btn-ghost:hover{background:var(--sky)}
-:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--ink);line-height:1.12;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.4rem,5.6vw,4.5rem);letter-spacing:-.025em;line-height:1.02}
+h2{font-size:clamp(1.8rem,3.6vw,2.8rem);max-width:20ch}
+h3{font-size:1.3rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{padding:84px 0;scroll-margin-top:70px;border-top:1px solid var(--line)}
+.lead{color:var(--muted);font-size:1.12rem;max-width:62ch;margin-top:0}
+.lead b{color:var(--ink);font-weight:600}
+.btn{display:inline-block;border:1.5px solid var(--ink);border-radius:2px;padding:14px 24px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;transition:background .15s,color .15s}
+.btn-green{background:var(--ink);color:var(--paper)}.btn-green:hover{background:var(--blue);border-color:var(--blue)}
+.btn-ghost{background:transparent;color:var(--ink)}.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 
-/* topbar + header */
-.topbar{background:var(--navy);color:#cfe0f2;font-size:.85rem}
-.topbar .wrap{display:flex;gap:22px;justify-content:space-between;flex-wrap:wrap;padding-top:7px;padding-bottom:7px}
-.topbar span::before{content:"✓ ";color:#6ee7a0;font-weight:700}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+/* header */
+header{background:var(--paper);border-bottom:1px solid var(--ink);position:sticky;top:0;z-index:20}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.3rem;color:var(--navy);letter-spacing:-.3px}
-.logo b{color:var(--blue)}.logo small{color:var(--green);font-weight:800}
-nav{display:flex;align-items:center;gap:22px}
-nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.97rem}
-nav a:hover{color:var(--blue)}
-nav .btn{padding:10px 16px;color:#fff}
-#menuBtn{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:1.2rem;cursor:pointer}
+.logo{font-family:var(--serif);font-size:1.5rem;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.logo b{font-weight:500;font-style:italic}.logo small{font-size:1em;color:var(--orange)}
+nav{display:flex;align-items:center;gap:26px}
+nav a{color:var(--ink);text-decoration:none;font-size:.95rem}
+nav a:hover{text-decoration:underline}
+nav .btn{padding:9px 16px;color:var(--paper)}
+nav .btn:hover{text-decoration:none}
+#menuBtn{display:none;background:none;border:1.5px solid var(--ink);border-radius:2px;padding:6px 12px;font-size:1.1rem;cursor:pointer;color:var(--ink)}
 
 /* hero */
-.hero{background:linear-gradient(135deg,var(--navy) 0%,#0e4a86 60%,var(--blue) 100%);color:#fff;padding:60px 0 70px}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
-.hero h1{color:#fff}
-.hero h1 em{font-style:normal;color:#7ee2a8}
-.hero p{font-size:1.12rem;color:#dbe9f7;max-width:560px}
-.checks{list-style:none;padding:0;margin:20px 0 26px}
-.checks li{padding-left:30px;position:relative;margin:8px 0}
-.checks li::before{content:"✓";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--green);color:#fff;font-size:.8rem;font-weight:700;display:grid;place-items:center}
-.card{background:#fff;color:var(--ink);border-radius:var(--radius);box-shadow:0 12px 34px rgba(0,0,0,.22);padding:26px}
-.card h2{font-size:1.25rem;margin-bottom:4px}
-.card p.sub{color:var(--muted);font-size:.93rem;margin:0 0 16px}
-.choice{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:13px 14px;margin-bottom:10px;font:inherit;font-weight:600;color:var(--navy);cursor:pointer}
-.choice:hover{border-color:var(--blue);background:var(--sky)}
-.choice i{font-style:normal;font-size:1.3rem}
-.choice span{flex:1}.choice::after{content:"›";color:var(--blue);font-size:1.4rem;line-height:1}
-.card .btn{width:100%;text-align:center;margin-top:6px}
+.hero{padding:88px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:1.35fr .8fr;gap:72px;align-items:end}
+.hero h1 em{font-style:italic;background:linear-gradient(transparent 62%,var(--mark) 62%,var(--mark) 92%,transparent 92%)}
+.hero p{font-size:1.2rem;color:var(--muted);max-width:52ch;margin:26px 0 0}
+.checks{list-style:none;padding:0;margin:26px 0 34px}
+.checks li{padding-left:30px;position:relative;margin:7px 0}
+.checks li::before{content:"";position:absolute;left:0;top:.78em;width:18px;border-top:1.5px solid var(--orange)}
+.card h2{font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px;max-width:none}
+.card p.sub{color:var(--muted);font-size:.95rem;margin:0 0 14px}
+.choice{display:flex;align-items:baseline;gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--ink);padding:16px 2px;font-family:var(--serif);font-size:1.25rem;color:var(--ink);cursor:pointer}
+.choice span{flex:1}
+.choice::after{content:"→";font-family:var(--sans);transition:transform .15s}
+.choice:hover{color:var(--blue)}.choice:hover::after{transform:translateX(5px)}
+.card .btn{width:100%;text-align:center;margin-top:0;border-width:1.5px 0 0;border-radius:0;padding:16px 2px;text-align:left;font-weight:600;font-size:.95rem}
+.card .btn:hover{background:none;color:var(--blue)}
 
-/* steps / usp */
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
-.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
-.step .n{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:12px}
+/* werkwijze */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:48px}
+.step{border-top:1.5px solid var(--ink);padding-top:18px}
+.step .n{font-family:var(--serif);font-size:3.2rem;line-height:1;color:var(--orange);margin-bottom:18px;font-style:italic}
 .step p{margin:0;color:var(--muted)}
 .alt{background:var(--bg)}
 
-/* options */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
-.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;font-size:.93rem;color:var(--navy);cursor:pointer}
-.chip:hover{border-color:var(--blue)}
-.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
-#count{color:var(--muted);font-size:.93rem;margin:0 0 18px}
-.options{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.opt{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;display:flex;flex-direction:column;border-top:4px solid var(--blue)}
-.opt .ico{font-size:1.7rem;margin-bottom:6px}
-.opt p{margin:0 0 12px;color:var(--muted);font-size:.96rem}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.tag{background:var(--sky);color:var(--blue-d);border-radius:4px;padding:2px 8px;font-size:.78rem;font-weight:700}
-.warn{margin-top:auto;background:#fff8e6;border-left:3px solid var(--orange);padding:9px 11px;font-size:.87rem;color:#6b4a05;border-radius:0 6px 6px 0}
-.warn b{color:#553a00}
-.opt a{margin-top:14px;font-weight:700;text-decoration:none}
-.opt a:hover{text-decoration:underline}
+/* opties */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 10px}
+.chip{border:1px solid var(--ink);background:transparent;border-radius:2px;padding:7px 14px;font:inherit;font-size:.9rem;color:var(--ink);cursor:pointer}
+.chip:hover{background:var(--white)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+#count{color:var(--muted);font-size:.9rem;margin:0 0 22px}
+.options{counter-reset:o;border-bottom:1px solid var(--ink)}
+.opt{counter-increment:o;display:grid;grid-template-columns:3.4rem minmax(0,1fr) minmax(0,1.45fr);column-gap:32px;row-gap:10px;grid-template-areas:"n t d" "n g w" "n a w";padding:28px 0;border-top:1px solid var(--ink);align-items:start}
+.opt::before{grid-area:n;content:counter(o,decimal-leading-zero);font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--orange);line-height:1.4}
+.opt h3{grid-area:t;margin:0;font-size:1.55rem}
+.opt p{grid-area:d;margin:0}
+.tags{grid-area:g;display:flex;flex-wrap:wrap;gap:4px 12px}
+.tag{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.warn{grid-area:w;font-size:.92rem;color:var(--muted);border-left:2px solid var(--orange);padding-left:14px}
+.warn b{color:var(--orange);font-weight:600}
+.opt a{grid-area:a;font-size:.92rem;font-weight:600;align-self:end}
 
-/* calc */
-.calc{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start;margin-top:26px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
-label{display:block;font-weight:600;margin:0 0 6px;color:var(--navy);font-size:.95rem}
-.field{margin-bottom:16px}
-input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:6px;font:inherit;color:var(--ink);background:#fff}
-input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(10,102,194,.15)}
-.euro{position:relative}.euro::before{content:"€";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600}
-.euro input{padding-left:30px;text-align:right;font-variant-numeric:tabular-nums}
-.result{background:var(--navy);color:#fff;border-radius:var(--radius);padding:26px}
-.result .big{font-size:2.2rem;font-weight:800;color:#7ee2a8;font-variant-numeric:tabular-nums;margin:4px 0 10px}
-.result p{color:#cfe0f2;margin:0 0 10px;font-size:.95rem}
-.bar{height:12px;background:rgba(255,255,255,.18);border-radius:6px;overflow:hidden;margin:14px 0 6px}
-.bar div{height:100%;background:var(--green);width:0;transition:width .3s}
-.result small{color:#a9c3de}
+/* berekening */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;margin-top:40px}
+.panel{border-top:1.5px solid var(--ink);padding-top:24px}
+label{display:block;font-weight:600;margin:0 0 6px;font-size:.92rem}
+.field{margin-bottom:20px}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid var(--ink);border-radius:2px;font:inherit;color:var(--ink);background:var(--white)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.euro{position:relative}.euro::before{content:"€";position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.euro input{padding-left:32px;text-align:right;font-variant-numeric:tabular-nums;font-size:1.15rem}
+.result{background:var(--blue);color:var(--paper);padding:32px}
+.result .big{font-family:var(--serif);font-size:clamp(2.6rem,5vw,3.8rem);line-height:1.05;font-variant-numeric:tabular-nums;margin:6px 0 16px;letter-spacing:-.02em}
+.result p{color:#d3dccf;margin:0 0 18px;font-size:.95rem}
+.bar{height:4px;background:rgba(255,255,255,.22);margin:0 0 8px}
+.bar div{height:100%;background:var(--mark);width:0;transition:width .3s}
+.result small{color:#b9c7b6}
+.result .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.result .btn:hover{background:var(--mark);border-color:var(--mark)}
 
-/* afwijzing */
-.stap{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin-top:20px}
-.stap h3{display:flex;align-items:center;gap:12px;font-size:1.2rem}
-.stap h3 .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;font-size:1rem}
-.stap p{color:var(--muted);margin:0 0 12px}
-.stap ul{margin:0;padding-left:20px}.stap li{margin:7px 0}
+/* stappenplan en tabellen */
+.stap{border-top:1.5px solid var(--ink);padding:26px 0 8px;margin-top:44px}
+.stap h3{display:flex;align-items:baseline;gap:18px;font-size:1.6rem;margin-bottom:.7em}
+.stap h3 .n{flex:none;font-style:italic;color:var(--orange);font-size:1.6rem}
+.stap p{color:var(--muted);margin:0 0 12px;max-width:68ch}
+.stap ul{margin:0;padding:0;list-style:none;max-width:74ch}
+.stap li{margin:0;padding:11px 0 11px 26px;position:relative;border-top:1px solid var(--line)}
+.stap li::before{content:"";position:absolute;left:0;top:1.45em;width:14px;border-top:1.5px solid var(--orange)}
+.stap li b,.stap p b{color:var(--ink);font-weight:600}
 .tbl{overflow-x:auto}
 .tbl table{width:100%;border-collapse:collapse;min-width:520px}
-.tbl th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px;font-size:.93rem}
-.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-.tbl td:first-child{font-weight:700;color:var(--navy);width:34%}
-.tbl tr:nth-child(even) td{background:var(--bg)}
+.tbl th{text-align:left;padding:0 18px 10px 0;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--muted);border-bottom:1px solid var(--ink)}
+.tbl td{padding:15px 18px 15px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{font-family:var(--serif);font-size:1.15rem;width:32%}
 .tbl.t3 table{min-width:700px}.tbl.t3 td:first-child{width:22%}
 
 /* faq */
-details{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;padding:0 18px}
-summary{cursor:pointer;font-weight:700;color:var(--navy);padding:15px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::after{content:"+";color:var(--blue);font-size:1.3rem;line-height:1}
+#faq .wrap{max-width:900px!important}
+details{border-top:1px solid var(--ink)}
+#faq details:last-of-type{border-bottom:1px solid var(--ink)}
+summary{cursor:pointer;font-family:var(--serif);font-size:1.3rem;padding:20px 0;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--sans);font-size:1.3rem;color:var(--orange);line-height:1}
 details[open] summary::after{content:"–"}
-details p{margin:0 0 16px;color:var(--muted)}
+summary:hover{color:var(--blue)}
+details p{margin:0 0 24px;color:var(--muted);max-width:70ch}
+details p b{color:var(--ink);font-weight:600}
 
+.faqgroup{font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin:52px 0 14px}
+#faq h2+.faqgroup{margin-top:28px}
+#faq .faqgroup+details{border-top-width:1.5px}
+#faq details:last-of-type{border-bottom:1px solid var(--ink)}
+.over{display:grid;grid-template-columns:.7fr 1.3fr;gap:64px}
+.over p{color:var(--muted);max-width:62ch;margin:0 0 1em}
+.over p.groot{font-family:var(--serif);font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.3;color:var(--ink);max-width:30ch}
 /* contact */
-.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem;color:var(--muted)}
-.consent input{width:auto;margin-top:4px}
-#formMsg{display:none;background:#e8f8ef;border:1px solid #b6e6c9;color:#0f6b37;border-radius:8px;padding:14px;margin-top:14px}
-.todo{background:#fff3cd;border-radius:3px;padding:0 4px}
+.consent input{width:auto;margin-top:5px}
+#formMsg{display:none;border-left:2px solid var(--blue);padding:4px 0 4px 14px;margin-top:16px;color:var(--blue-d)}
+.todo{background:var(--mark);padding:0 4px;color:var(--ink)!important}
 
-.notice{background:#fff8e6;border:1px solid #f3d999;border-radius:8px;padding:16px 18px;color:#6b4a05;font-size:.93rem;margin-top:26px}
-footer{background:var(--navy);color:#b9cde2;padding:44px 0 22px;font-size:.92rem}
-footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
-footer h3{color:#fff;font-size:1rem}
-footer a{color:#b9cde2;text-decoration:none;display:block;margin:5px 0}
-footer a:hover{color:#fff}
-footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:28px;padding-top:16px;font-size:.84rem;color:#93adc8}
+.notice{border-left:2px solid var(--orange);padding:2px 0 2px 18px;color:var(--muted);font-size:.93rem;margin-top:36px;max-width:78ch}
+.notice b{color:var(--ink)}
+footer{background:var(--ink);color:#b9b6aa;padding:64px 0 26px;font-size:.93rem}
+footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:44px}
+footer h3{color:var(--paper);font-size:1.25rem}
+footer p{max-width:40ch;margin:0}
+footer a{color:#b9b6aa;text-decoration:none;display:block;margin:6px 0}
+footer a:hover{color:var(--paper)}
+footer .legal{border-top:1px solid rgba(255,255,255,.18);margin-top:44px;padding-top:18px;font-size:.84rem;color:#8f8c81}
 
-@media (max-width:900px){
-  .hero .wrap,.calc,.contact,footer .cols{grid-template-columns:1fr}
-  .grid3,.options{grid-template-columns:1fr 1fr}
-  nav{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:16px 20px;border-bottom:1px solid var(--line);gap:14px}
+@media (max-width:1020px){
+  .hero .wrap,.calc,.contact,.over,footer .cols{grid-template-columns:1fr;gap:44px}
+  .grid3{grid-template-columns:1fr;gap:30px}
+  .opt{grid-template-columns:2.6rem minmax(0,1fr);column-gap:14px;grid-template-areas:"n t" "n d" "n w" "n g" "n a"}
+  nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);flex-direction:column;align-items:stretch;padding:18px 28px;border-bottom:1px solid var(--ink);gap:14px}
   nav.open{display:flex}
   #menuBtn{display:block}
 }
-@media (max-width:600px){.grid3,.options,.row2{grid-template-columns:1fr}section{padding:40px 0}.topbar span:nth-child(n+2){display:none}}
+@media (max-width:600px){
+  body{font-size:16px}.wrap{padding:0 20px}section{padding:56px 0}.hero{padding:52px 0 60px}
+  .row2{grid-template-columns:1fr}.opt h3{font-size:1.35rem}summary{font-size:1.15rem}
+}
 </style>
 </head>
 <body>
 
-<div class="topbar"><div class="wrap">
-  <span>Ook als je geen standaard hypotheek kunt krijgen</span>
-  <span>Vrijblijvende verkenning van je mogelijkheden</span>
-  <span>Alle opties naast elkaar, inclusief de risico's</span>
-</div></div>
-
 <header><div class="wrap">
   <a class="logo" href="#top" aria-label="GeenHypotheek.nl home">
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#0a66c2"/><path d="M7 17 17 8l10 9v9a1 1 0 0 1-1 1h-5v-7h-8v7H8a1 1 0 0 1-1-1z" fill="#fff"/><circle cx="25" cy="9" r="5" fill="#18a957"/><path d="m22.7 9 1.6 1.6 3-3.2" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
     <span>Geen<b>Hypotheek</b><small>.nl</small></span>
   </a>
   <button id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
@@ -165,6 +187,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:28px;padding
     <a href="#afgewezen">Afgewezen, wat nu?</a>
     <a href="#overwaarde">Overwaarde berekenen</a>
     <a href="#faq">Veelgestelde vragen</a>
+    <a href="#over-ons">Over ons</a>
     <a class="btn btn-green" href="#contact">Gratis verkenning</a>
   </nav>
 </div></header>
@@ -184,10 +207,10 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:28px;padding
   <div class="card">
     <h2>Wat wil je bereiken?</h2>
     <p class="sub">Kies je situatie en bekijk direct welke opties daarbij passen.</p>
-    <button class="choice" data-go="kopen"><i>🏠</i><span>Een woning kopen of financieren</span></button>
-    <button class="choice" data-go="overwaarde"><i>💶</i><span>Overwaarde opnemen</span></button>
-    <button class="choice" data-go="blijven"><i>🔑</i><span>Verkopen en blijven wonen</span></button>
-    <button class="choice" data-go="afgewezen"><i>🚫</i><span>Mijn hypotheek is afgewezen</span></button>
+    <button class="choice" data-go="kopen"><span>Een woning kopen of financieren</span></button>
+    <button class="choice" data-go="overwaarde"><span>Overwaarde opnemen</span></button>
+    <button class="choice" data-go="blijven"><span>Verkopen en blijven wonen</span></button>
+    <button class="choice" data-go="afgewezen"><span>Mijn hypotheek is afgewezen</span></button>
     <button class="btn btn-ghost" data-go="alle">Laat alle opties zien</button>
   </div>
 </div></div>
@@ -244,7 +267,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:28px;padding
       <li><b>Startersregelingen (lokaal):</b> kijk of jouw gemeente of regio een Starterslening via SVn of een koopconstructie kent.</li>
       <li><b>Samen kopen / herstructureren:</b> soms helpt het om eerst een bestaande schuld of leasecontract af te ronden voordat je opnieuw instapt.</li>
     </ul>
-    <p style="margin:14px 0 0"><a href="#opties" data-go="afgewezen"><b>Bekijk alle opties na een afwijzing ›</b></a></p>
+    <p style="margin:14px 0 0"><a href="#opties" data-go="afgewezen"><b>Bekijk alle opties na een afwijzing →</b></a></p>
   </div>
 
   <div class="stap"><h3><span class="n">4</span>Doe een second opinion (met brondata)</h3>
@@ -268,7 +291,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:28px;padding
       </tbody>
     </table></div>
     <p style="margin:14px 0 0;font-size:.93rem">Bij een familiehypotheek of huurkoop is de betaalde rente onder voorwaarden fiscaal aftrekbaar, als de overeenkomst voldoet aan de eigenwoningregeling. Laat dit vooraf toetsen.</p>
-    <p style="margin:10px 0 0"><a href="#opties" data-go="kopen"><b>Bekijk alle financieringsopties om te kopen ›</b></a></p>
+    <p style="margin:10px 0 0"><a href="#opties" data-go="kopen"><b>Bekijk alle financieringsopties om te kopen →</b></a></p>
   </div>
 
   <div class="stap"><h3><span class="n">2</span>Alternatieve woonvormen</h3>
@@ -306,28 +329,50 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:28px;padding
 
 <section id="faq" class="alt"><div class="wrap" style="max-width:860px">
   <h2>Veelgestelde vragen</h2>
-  <details open><summary>Ik kan geen hypotheek krijgen, wat nu?</summary><p>Ga eerst na waarom je bent afgewezen: inkomen, soort contract, ondernemerschap, een BKR-registratie, je leeftijd of de woning zelf. Daarna zijn er grofweg drie routes. Eén: een andere geldverstrekker, want acceptatieregels verschillen en een specialistische partij kijkt vaak anders naar je situatie. Twee: extra zekerheid of eigen geld, bijvoorbeeld via een familiehypotheek of garantstelling. Drie: een alternatief buiten de standaard hypotheek, zoals een onderhandse lening, erfpacht of een koopregeling. Wij zetten de routes die bij jouw situatie passen naast elkaar, inclusief kosten en risico's. Soms is de eerlijke uitkomst dat financieren nu niet verantwoord is; dan zeggen we dat ook.</p></details>
+  <h3 class="faqgroup">Geen hypotheek gekregen</h3>
+  <details><summary>Ik kan geen hypotheek krijgen, wat nu?</summary><p>Ga eerst na waarom je bent afgewezen: inkomen, soort contract, ondernemerschap, een BKR-registratie, je leeftijd of de woning zelf. Daarna zijn er grofweg drie routes. Eén: een andere geldverstrekker, want acceptatieregels verschillen en een specialistische partij kijkt vaak anders naar je situatie. Twee: extra zekerheid of eigen geld, bijvoorbeeld via een familiehypotheek of garantstelling. Drie: een alternatief buiten de standaard hypotheek, zoals een onderhandse lening, erfpacht of een koopregeling. Wij zetten de routes die bij jouw situatie passen naast elkaar, inclusief kosten en risico's. Soms is de eerlijke uitkomst dat financieren nu niet verantwoord is; dan zeggen we dat ook.</p></details>
   <details><summary>De bank wil me geen hypotheek geven, wat nu?</summary><p>Een nee van één bank is geen nee van de hele markt. Elke geldverstrekker heeft eigen acceptatieregels, en naast banken zijn er verzekeraars, pensioenfondsen en specialistische aanbieders die anders naar inkomen, ondernemerschap of een BKR-registratie kijken. Vraag de bank daarom eerst naar de exacte reden van de afwijzing en laat je situatie daarna opnieuw doorrekenen bij andere partijen. Lukt een reguliere hypotheek nergens, dan komen de alternatieven in beeld, zoals een onderhandse lening, familiehypotheek of crowdfunding hypotheek. Het stappenplan <a href="#afgewezen">Hypotheek afgewezen, wat nu?</a> helpt je op weg.</p></details>
+  <details><summary>Waarom krijg ik geen hypotheek?</summary><p>Veelvoorkomende redenen zijn een te laag of wisselend inkomen, een tijdelijk contract, ondernemerschap zonder voldoende jaarcijfers, een BKR-registratie, je leeftijd of een woning die de bank niet als onderpand accepteert. Bij elke reden horen andere alternatieven.</p></details>
   <details><summary>Welke alternatieven zijn er als ik geen hypotheek kan krijgen?</summary><p>Dat hangt af van je doel. <b>Wil je een woning kopen</b>, dan kun je denken aan een specialistische geldverstrekker, een onderhandse lening van een investeerder, een crowdfunding hypotheek, een familiehypotheek, een garantstelling, erfpacht, huurkoop of een koopregeling zoals een starterslening. <b>Wil je overwaarde opnemen</b>, dan zijn er naast een onderhandse lening ook de omgekeerde familiehypotheek, opnemen zonder maandlasten, deelverkoop en verkoop en terughuur. <b>Ben je ondernemer</b>, dan kan een zakelijke financiering met de woning als onderpand een route zijn. Alternatieven zijn vaak duurder of kennen andere risico's dan een standaard hypotheek, zoals een korte looptijd of het opgeven van (een deel van) je eigendom. In het overzicht <a href="#opties" data-go="alle">Alle opties</a> staat per alternatief waar je op moet letten.</p></details>
-  <details><summary>Ben ik te oud voor een hypotheek?</summary><p>Er bestaat geen wettelijke maximumleeftijd voor een hypotheek. Wel kijkt een geldverstrekker naar je inkomen nu én na je pensioen: ga je binnen tien jaar met pensioen, dan telt je verwachte pensioeninkomen mee en kun je daardoor vaak minder lenen. Sommige aanbieders hanteren daarnaast eigen grenzen voor leeftijd of looptijd. Voor senioren bestaan er specifieke mogelijkheden, zoals een seniorenhypotheek, overwaarde opnemen zonder maandlasten, deelverkoop of verkoop en terughuur. Welke passend is, hangt af van je inkomen, je overwaarde en je wensen, bijvoorbeeld rond je nalatenschap.</p></details>
+  <details><summary>Zijn alternatieve financieringen duurder dan een gewone hypotheek?</summary><p>Vaak wel. Partijen die meer risico accepteren, vragen daar meestal een hogere rente of vergoeding voor. Daarom is het belangrijk eerst te kijken of een reguliere hypotheek bij een andere geldverstrekker toch haalbaar is.</p></details>
+  <details><summary>Kan het ook met een BKR-registratie?</summary><p>Soms. Het hangt af van het soort registratie, of de achterstand is hersteld en hoe lang geleden dat is. Een lening moet altijd verantwoord zijn: als de lasten niet te dragen zijn, is financieren geen oplossing.</p></details>
+  <details><summary>Mijn inkomen is niet standaard: tijdelijk contract, zzp, uitkering of buitenlands inkomen. Wat kan er?</summary><p>Meer dan vaak wordt gedacht, maar het verschilt sterk per geldverstrekker. <b>Tijdelijk contract of flexwerk:</b> met een intentieverklaring van je werkgever, een perspectiefverklaring of een arbeidsmarktscan kan je inkomen toch meetellen; bij flexwerk wordt vaak naar het gemiddelde van de afgelopen jaren gekeken. <b>Zzp of ondernemer:</b> de standaard is drie jaar cijfers, maar een aantal geldverstrekkers rekent al vanaf één jaar ondernemerschap, op basis van een inkomensverklaring. <b>Uitkering:</b> een blijvende uitkering zoals AOW, pensioen of een blijvende arbeidsongeschiktheidsuitkering telt mee; een tijdelijke uitkering zoals WW meestal niet. <b>Buitenlands inkomen of geen vaste verblijfsstatus:</b> een beperkt aantal geldverstrekkers accepteert dit, vaak met extra voorwaarden. Lukt het regulier niet, dan komen alternatieven zoals mee-tekenen, een familiehypotheek of een onderhandse lening in beeld.</p></details>
+  <details><summary>Ik heb een betalingsachterstand en vrees een gedwongen verkoop. Wat kan ik doen?</summary><p>Neem zo vroeg mogelijk zelf contact op met je geldverstrekker; die heeft een afdeling voor betalingsproblemen en is verplicht mee te zoeken naar een oplossing, zoals een betalingsregeling, een tijdelijke verlaging of een aanpassing van de hypotheek. Heb je een hypotheek met NHG, dan zijn er extra mogelijkheden. Is de woning niet te behouden, dan levert een verkoop die je zelf regelt vrijwel altijd meer op dan een executieveiling. Wil je blijven wonen, dan kan verkoop en terughuur een optie zijn, maar vergelijk de verkoopprijs en de huur kritisch. Let op: een nieuwe, duurdere lening afsluiten om een achterstand in te lopen maakt het probleem meestal groter. Spelen er meer schulden, dan is de gratis schuldhulpverlening van je gemeente de eerste stap; een alternatieve financiering is dan zelden de oplossing.</p></details>
+  <details><summary>Ik houd een restschuld over. Kan ik dan nog een woning financieren?</summary><p>Soms. Een restschuld ontstaat als de verkoopopbrengst lager is dan je hypotheek. Een aantal geldverstrekkers staat toe dat je de restschuld meefinanciert in de hypotheek voor je volgende woning, als je inkomen dat toelaat en je de restschuld in een beperkte periode aflost. Andere routes zijn aflossen met spaargeld of hulp van familie, een aparte lening voor de restschuld, of wachten met verkopen en eerst extra aflossen. Heb je een hypotheek met NHG en is de restschuld buiten je schuld ontstaan, bijvoorbeeld door scheiding, werkloosheid of arbeidsongeschiktheid, dan kan NHG de restschuld onder voorwaarden kwijtschelden. Let op: een lening voor een restschuld telt zwaar mee bij je volgende hypotheekaanvraag.</p></details>
+  <h3 class="faqgroup">Overwaarde en ouder worden</h3>
   <details><summary>Kan ik de overwaarde opnemen?</summary><p>Vaak wel, als je woning meer waard is dan je hypotheekschuld. Dat kan door je hypotheek te verhogen of een tweede hypotheek te nemen; daarvoor moet je inkomen de hogere lasten kunnen dragen. Lukt dat niet, dan zijn er alternatieven waarbij je niet of minder op inkomen wordt getoetst: opnemen zonder maandlasten (de rente wordt bij de schuld geteld), deelverkoop, verkoop en terughuur of een onderhandse lening. Je kunt meestal niet de volledige overwaarde opnemen en elke oplossing heeft een prijs: een groeiende schuld, een vergoeding, of het (deels) opgeven van je eigendom. Bereken hierboven je overwaarde en bekijk de opties onder "Overwaarde opnemen".</p></details>
+  <details><summary>Kan ik overwaarde opnemen zonder te verhuizen?</summary><p>Ja, dat kan op verschillende manieren, bijvoorbeeld met een opeethypotheek, deelverkoop, of verkoop en terughuur. De gevolgen verschillen sterk: bij sommige oplossingen blijf je eigenaar, bij andere word je huurder.</p></details>
+  <details><summary>Ben ik te oud voor een hypotheek?</summary><p>Er bestaat geen wettelijke maximumleeftijd voor een hypotheek. Wel kijkt een geldverstrekker naar je inkomen nu én na je pensioen: ga je binnen tien jaar met pensioen, dan telt je verwachte pensioeninkomen mee en kun je daardoor vaak minder lenen. Sommige aanbieders hanteren daarnaast eigen grenzen voor leeftijd of looptijd. Voor senioren bestaan er specifieke mogelijkheden, zoals een seniorenhypotheek, overwaarde opnemen zonder maandlasten, deelverkoop of verkoop en terughuur. Welke passend is, hangt af van je inkomen, je overwaarde en je wensen, bijvoorbeeld rond je nalatenschap.</p></details>
+  <details><summary>Mijn aflossingsvrije hypotheek loopt af. Wat nu?</summary><p>Een aflossingsvrije hypotheek heeft meestal een looptijd van 30 jaar. Aan het einde moet je de lening aflossen of opnieuw afspreken, en de geldverstrekker toetst dan je inkomen van dat moment, vaak je pensioeninkomen. Daarnaast vervalt de hypotheekrenteaftrek na 30 jaar, waardoor je netto maandlast stijgt. Neem ruim voor de einddatum contact op met je geldverstrekker: veel partijen willen verlengen als de lasten betaalbaar blijven en de schuld laag is ten opzichte van de woningwaarde. Lukt dat niet volledig, dan kun je denken aan gedeeltelijk aflossen met spaargeld, een deel omzetten naar een aflossende lening, oversluiten naar een geldverstrekker met ruimere regels voor senioren, een omgekeerde familiehypotheek, overwaarde opnemen zonder maandlasten, deelverkoop of verkoop en terughuur. Hoe eerder je begint, hoe meer keuze je hebt.</p></details>
+  <details><summary>Wat is een omgekeerde familiehypotheek?</summary><p>Bij een gewone familiehypotheek lenen ouders geld aan hun kind. Bij een omgekeerde familiehypotheek is het andersom: kinderen (of andere familie) lenen geld aan hun ouders, met de woning van de ouders als onderpand. Zo kunnen ouders hun overwaarde gebruiken zonder te verhuizen en zonder bank. De rente wordt periodiek betaald of bijgeschreven en de lening wordt meestal afgelost bij verkoop van de woning of bij overlijden. De rente blijft in de familie in plaats van bij een bank. Let op: spreek een zakelijke rente af en leg alles vast bij de notaris, anders kan de Belastingdienst (een deel van) de lening als schenking zien. De gevolgen voor box 3, renteaftrek en erfbelasting hangen af van de invulling; laat dit vooraf fiscaal toetsen. En de kinderen moeten het geld lang kunnen missen.</p></details>
+  <details><summary>Kan ik met mijn overwaarde mijn kinderen helpen een huis te kopen?</summary><p>Ja, dat kan op een paar manieren. <b>Schenken:</b> je neemt overwaarde op en schenkt het bedrag. Boven de jaarlijkse vrijstelling betaalt je kind schenkbelasting; de extra vrijstelling voor de eigen woning bestaat niet meer. <b>Lenen:</b> je leent het geld aan je kind via een familiehypotheek, tegen een zakelijke rente. <b>Garant staan of mee-tekenen:</b> je brengt geen geld in, maar staat in voor de hypotheek van je kind. <b>Samen kopen:</b> bijvoorbeeld een kangoeroewoning. Let op: de overwaarde moet je eerst zelf vrijmaken, bijvoorbeeld door je hypotheek te verhogen of op te nemen zonder maandlasten. De rente daarover is niet aftrekbaar omdat het geld niet in je eigen woning gaat, en je schuld en lasten stijgen. Bekijk eerst of je het geld zelf later niet nodig hebt, bijvoorbeeld voor zorg of woningaanpassing, en denk aan een gelijke behandeling van andere kinderen.</p></details>
   <details><summary>Welke mogelijkheden biedt de gemeente om mijn woning levensloopbestendig te maken?</summary><p>Dat verschilt per gemeente, maar dit zijn de meest voorkomende routes. <b>Wmo-woningaanpassing:</b> heb je door ouderdom, ziekte of een beperking een aanpassing nodig, zoals een traplift, verhoogd toilet of drempelvrije badkamer, dan kan de gemeente die (deels) vergoeden of regelen. Je betaalt meestal een eigen bijdrage via het CAK. <b>Blijverslening:</b> een lening via SVn om je woning preventief aan te passen, ook als je nu nog geen beperking hebt. <b>Verzilverlening:</b> je gebruikt de overwaarde van je woning voor aanpassing of verduurzaming, zonder maandlasten; de rente wordt bijgeschreven en je lost af bij verkoop of overlijden. <b>Stimulerings- of Toekomstbestendig Wonen-lening:</b> in sommige gemeenten en provincies voor een combinatie van levensloopbestendig maken en verduurzamen. <b>Lokale subsidies en advies:</b> bijvoorbeeld een gratis woonscan of een bijdrage voor kleine aanpassingen. Ook een mantelzorgwoning op eigen terrein is onder voorwaarden mogelijk. Begin bij het Wmo-loket of het woonloket van je gemeente en vraag aan vóórdat je opdracht geeft voor de verbouwing; achteraf vergoedt de gemeente meestal niets.</p></details>
-  <details><summary>Kan ik mijn woning splitsen om met vrienden of familie te blijven wonen?</summary><p>Vaak wel. Bij woningsplitsing maak je van één woning twee of meer zelfstandige woningen, elk met een eigen voordeur, keuken en badkamer. Dat gaat in twee stappen. <b>Bouwkundig splitsen:</b> de verbouwing zelf, waarvoor je bij de meeste gemeenten een vergunning nodig hebt; gemeenten stellen eisen aan bijvoorbeeld minimale oppervlakte, geluid, brandveiligheid en parkeren. <b>Kadastraal splitsen:</b> de notaris verdeelt het pand in aparte kadastrale percelen of appartementsrechten, zodat elk deel los verkocht en gefinancierd kan worden. Daarna kun je een deel verkopen aan je kind, een vriend of een derde, of het deel verhuren. Zo komt er overwaarde vrij of worden de woonlasten gedeeld, terwijl je op je eigen plek blijft wonen. Let op: rust er een hypotheek op de woning, dan moet je geldverstrekker vooraf toestemming geven. Reken op kosten voor verbouwing, vergunning, notaris en Kadaster. Bij appartementsrechten ontstaat een VvE met gezamenlijke verantwoordelijkheid voor onderhoud, en verkoop of verhuur kan fiscale gevolgen hebben. Wil je niet formeel splitsen, dan is samen kopen of een kangoeroewoning een alternatief; leg dan de onderlinge afspraken goed vast.</p></details>
-  <details><summary>Wat zijn een kangoeroewoning en een kangoeroehypotheek?</summary><p>Een <b>kangoeroewoning</b> is één woning waarin twee huishoudens wonen, elk in een eigen wooneenheid met eigen voorzieningen. Meestal gaat het om ouders en een volwassen kind met gezin, maar het kan ook met andere familie of vrienden. Je woont dicht bij elkaar, bijvoorbeeld voor zorg of oppas, en deelt de kosten van één pand. Een <b>kangoeroehypotheek</b> (ook wel meergeneratiehypotheek genoemd) is de financiering die daarbij hoort: de huishoudens vragen samen één hypotheek aan en de geldverstrekker telt de inkomens van meer dan twee personen mee. Daardoor is samen vaak een woning haalbaar die voor elk huishouden apart niet te financieren is, en kunnen ouders hun overwaarde of de opbrengst van hun eigen woning inbrengen. Let op: iedere aanvrager is hoofdelijk aansprakelijk voor de volledige schuld, en maar een beperkt aantal geldverstrekkers accepteert meer dan twee aanvragers. Leg in een samenwerkings- of samenlevingsovereenkomst vast wie welk deel bezit en betaalt, en wat er gebeurt als iemand wil verhuizen, uit elkaar gaat of overlijdt. Samenwonen op één adres kan ook gevolgen hebben voor toeslagen, uitkeringen en erfbelasting. Bij een woning met twee volledig zelfstandige eenheden kan woningsplitsing een alternatief zijn.</p></details>
+  <details><summary>Is een mantelzorgwoning een alternatief?</summary><p>Ja. Een mantelzorgwoning is een zelfstandige woonruimte op het erf van een bestaande woning, bijvoorbeeld een verplaatsbare unit in de tuin of een verbouwde garage, waarin degene die zorg krijgt of geeft woont. Daarmee is geen aparte woning en dus geen tweede hypotheek nodig. Financieren kan met eigen geld, de opbrengst of overwaarde van de woning van de ouders, een persoonlijke lening, een familielening of door de unit te huren of leasen; sommige geldverstrekkers financieren de bouw mee in de hypotheek van de hoofdwoning. Soms draagt de gemeente bij via de Wmo of een Blijverslening. Let op: er moet een aantoonbare mantelzorgrelatie zijn, en of je een vergunning nodig hebt hangt af van de regels van je gemeente. Eindigt de mantelzorg, dan mag de woning meestal niet meer zelfstandig bewoond worden, dus de investering is niet altijd terug te verdienen. Samenwonen op één adres kan gevolgen hebben voor toeslagen en uitkeringen; vraag dit vooraf na.</p></details>
+  <h3 class="faqgroup">Samen kopen en wonen</h3>
   <details><summary>Kan ik samen met vrienden of familie een huis kopen?</summary><p>Ja. Je hoeft geen partners te zijn om samen te kopen: het kan met een vriend of vriendin, een broer of zus, je ouders of je kind. Met twee kopers kun je bij vrijwel elke geldverstrekker terecht: beide inkomens tellen mee en je wordt samen eigenaar. Met drie of vier kopers is het aanbod kleiner, maar er zijn geldverstrekkers die dit accepteren. De eigendom hoeft niet gelijk verdeeld te zijn; wie meer eigen geld inbrengt, kan een groter aandeel krijgen. Let op: iedere koper is hoofdelijk aansprakelijk voor de volledige hypotheek, dus ook als de ander niet meer betaalt. Leg daarom bij de notaris vast wie welk deel bezit, wie welk eigen geld inbrengt, hoe de maandlasten en het onderhoud worden verdeeld, en wat er gebeurt als iemand wil verhuizen, gaat samenwonen met een partner of overlijdt (bijvoorbeeld een recht om de ander uit te kopen en binnen welke termijn). Houd er rekening mee dat de blijver de woning dan alleen moet kunnen financieren en dat je recht op hypotheekrenteaftrek alleen geldt voor je eigen aandeel in de schuld. Koop je met familie, denk dan ook aan de gevolgen voor de erfenis en voor andere kinderen. Wonen jullie als twee huishoudens in één pand, kijk dan ook naar de kangoeroewoning of woningsplitsing.</p></details>
+  <details><summary>Wat zijn een kangoeroewoning en een kangoeroehypotheek?</summary><p>Een <b>kangoeroewoning</b> is één woning waarin twee huishoudens wonen, elk in een eigen wooneenheid met eigen voorzieningen. Meestal gaat het om ouders en een volwassen kind met gezin, maar het kan ook met andere familie of vrienden. Je woont dicht bij elkaar, bijvoorbeeld voor zorg of oppas, en deelt de kosten van één pand. Een <b>kangoeroehypotheek</b> (ook wel meergeneratiehypotheek genoemd) is de financiering die daarbij hoort: de huishoudens vragen samen één hypotheek aan en de geldverstrekker telt de inkomens van meer dan twee personen mee. Daardoor is samen vaak een woning haalbaar die voor elk huishouden apart niet te financieren is, en kunnen ouders hun overwaarde of de opbrengst van hun eigen woning inbrengen. Let op: iedere aanvrager is hoofdelijk aansprakelijk voor de volledige schuld, en maar een beperkt aantal geldverstrekkers accepteert meer dan twee aanvragers. Leg in een samenwerkings- of samenlevingsovereenkomst vast wie welk deel bezit en betaalt, en wat er gebeurt als iemand wil verhuizen, uit elkaar gaat of overlijdt. Samenwonen op één adres kan ook gevolgen hebben voor toeslagen, uitkeringen en erfbelasting. Bij een woning met twee volledig zelfstandige eenheden kan woningsplitsing een alternatief zijn.</p></details>
+  <details><summary>Kan ik mijn woning splitsen om met vrienden of familie te blijven wonen?</summary><p>Vaak wel. Bij woningsplitsing maak je van één woning twee of meer zelfstandige woningen, elk met een eigen voordeur, keuken en badkamer. Dat gaat in twee stappen. <b>Bouwkundig splitsen:</b> de verbouwing zelf, waarvoor je bij de meeste gemeenten een vergunning nodig hebt; gemeenten stellen eisen aan bijvoorbeeld minimale oppervlakte, geluid, brandveiligheid en parkeren. <b>Kadastraal splitsen:</b> de notaris verdeelt het pand in aparte kadastrale percelen of appartementsrechten, zodat elk deel los verkocht en gefinancierd kan worden. Daarna kun je een deel verkopen aan je kind, een vriend of een derde, of het deel verhuren. Zo komt er overwaarde vrij of worden de woonlasten gedeeld, terwijl je op je eigen plek blijft wonen. Let op: rust er een hypotheek op de woning, dan moet je geldverstrekker vooraf toestemming geven. Reken op kosten voor verbouwing, vergunning, notaris en Kadaster. Bij appartementsrechten ontstaat een VvE met gezamenlijke verantwoordelijkheid voor onderhoud, en verkoop of verhuur kan fiscale gevolgen hebben. Wil je niet formeel splitsen, dan is samen kopen of een kangoeroewoning een alternatief; leg dan de onderlinge afspraken goed vast.</p></details>
+  <details><summary>Wat is een familiehypotheek?</summary><p>Bij een familiehypotheek leen je het geld voor je woning niet (alleen) bij een bank, maar bij familie, meestal je ouders. Dat kan voor het hele bedrag of als aanvulling op een bankhypotheek, bijvoorbeeld als je bij de bank net niet genoeg kunt lenen. Jullie leggen de afspraken vast in een leenovereenkomst: bedrag, rente, looptijd en aflossing. De rente moet zakelijk zijn, dus vergelijkbaar met wat een bank zou rekenen, anders kan de Belastingdienst het verschil als schenking zien. Onder voorwaarden is de rente aftrekbaar, onder meer als je de lening in maximaal 30 jaar minimaal annuïtair aflost en de lening doorgeeft aan de Belastingdienst. Voor de geldgever telt de lening als vermogen in box 3. Let op: een bank telt de familielening mee als verplichting, en de geldgever loopt risico als jij niet meer kunt betalen. Laat de overeenkomst opstellen of controleren door een adviseur of notaris.</p></details>
   <details><summary>Kan iemand borg staan voor mijn hypotheek?</summary><p>Ja, dat kan op twee manieren. Bij een <b>borgstelling of garantstelling</b> belooft iemand, meestal een ouder, de hypotheeklasten te betalen als jij dat niet meer kunt. Sommige geldverstrekkers accepteren dit om een tekort aan inkomen op te vangen, vaak voor een beperkte periode of een maximumbedrag. Bij <b>mee-tekenen als mede-schuldenaar</b> wordt de ander volledig mede-aansprakelijk voor de lening zonder mede-eigenaar te worden; het inkomen telt dan mee voor de aanvraag. Lang niet elke geldverstrekker werkt hieraan mee en de voorwaarden verschillen sterk. Let op, vooral voor wie borg staat: de geldverstrekker kan de volledige schuld of achterstand op de borg verhalen, de verplichting telt mee bij de eigen hypotheek- of leenaanvraag, en de borg moet het bedrag zelf kunnen dragen, ook na pensionering. Is de borg getrouwd of geregistreerd partner, dan is meestal toestemming van de partner nodig. Spreek af wanneer de borgstelling eindigt, bijvoorbeeld zodra je inkomen voldoende is gestegen.</p></details>
   <details><summary>Hoe werkt mee-tekenen met de hypotheek?</summary><p>Bij mee-tekenen wordt iemand anders, meestal een ouder, mede-schuldenaar van jouw hypotheek. Het inkomen van die persoon telt mee bij de aanvraag, waardoor je meer kunt lenen dan op je eigen inkomen alleen. De mee-tekenaar wordt meestal geen eigenaar van de woning en woont er niet, maar is wel volledig (hoofdelijk) aansprakelijk voor de hele schuld. Het verschil met borg staan: een borg wordt pas aangesproken als jij niet betaalt, een mee-tekenaar is vanaf dag één zelf schuldenaar. Let op: maar een beperkt aantal geldverstrekkers biedt dit aan, vaak onder namen als generatie- of familiehypotheek, en soms met een leeftijdsgrens voor de mee-tekenaar. De mee-tekenaar kan door deze verplichting zelf minder lenen, ook na pensionering telt de schuld mee, en heeft geen recht op hypotheekrenteaftrek als hij of zij geen eigenaar is en er niet woont. Spreek vooraf af wanneer de mee-tekenaar uit de hypotheek wordt ontslagen, bijvoorbeeld zodra jouw inkomen toereikend is; de geldverstrekker moet daar dan wel mee instemmen.</p></details>
-  <details><summary>Is een mantelzorgwoning een alternatief?</summary><p>Ja. Een mantelzorgwoning is een zelfstandige woonruimte op het erf van een bestaande woning, bijvoorbeeld een verplaatsbare unit in de tuin of een verbouwde garage, waarin degene die zorg krijgt of geeft woont. Daarmee is geen aparte woning en dus geen tweede hypotheek nodig. Financieren kan met eigen geld, de opbrengst of overwaarde van de woning van de ouders, een persoonlijke lening, een familielening of door de unit te huren of leasen; sommige geldverstrekkers financieren de bouw mee in de hypotheek van de hoofdwoning. Soms draagt de gemeente bij via de Wmo of een Blijverslening. Let op: er moet een aantoonbare mantelzorgrelatie zijn, en of je een vergunning nodig hebt hangt af van de regels van je gemeente. Eindigt de mantelzorg, dan mag de woning meestal niet meer zelfstandig bewoond worden, dus de investering is niet altijd terug te verdienen. Samenwonen op één adres kan gevolgen hebben voor toeslagen en uitkeringen; vraag dit vooraf na.</p></details>
-  <details><summary>Kan ik een uitbouw financieren zonder hypotheek?</summary><p>Ja, een uitbouw hoeft niet via een (hogere) hypotheek. De meest gebruikte routes: <b>eigen geld</b>, de goedkoopste oplossing zolang je een buffer overhoudt. <b>Een persoonlijke lening of verbouwingslening:</b> vast bedrag, vaste rente en looptijd, zonder notaris of taxatie. De rente is hoger dan bij een hypotheek, maar omdat het om verbetering van je eigen woning gaat, is de rente onder voorwaarden aftrekbaar. <b>Een familielening:</b> lenen bij familie tegen een zakelijke rente, vastgelegd in een overeenkomst. <b>Een onderhandse lening of crowdfunding</b> met de woning als onderpand, als een bank of kredietverstrekker je afwijst. <b>Regelingen voor een deel van de kosten:</b> voor isolatie of andere energiebesparing binnen de verbouwing bestaan aparte leningen en subsidies, en voor het levensloopbestendig maken (bijvoorbeeld een slaapkamer en badkamer beneden) kan de gemeente een Blijverslening of Verzilverlening aanbieden. Let op: ook zonder hypotheek toetst een kredietverstrekker je inkomen en BKR, en een lening wordt bij het BKR geregistreerd, wat je latere hypotheekruimte verlaagt. Geld lenen kost geld.</p></details>
+  <details><summary>We gaan scheiden. Kan ik in het huis blijven als ik de hypotheek niet alleen kan dragen?</summary><p>Soms wel. Om in de woning te blijven moet je twee dingen regelen: je ex-partner uitkopen (de helft van de overwaarde) en de hypotheek op alleen jouw naam krijgen, waarbij de geldverstrekker je ex ontslaat uit de hoofdelijke aansprakelijkheid. Is je inkomen daarvoor volgens de standaardnormen te laag, dan kijken sommige geldverstrekkers bij een scheiding naar je feitelijke betaalgedrag en je werkelijke uitgaven in plaats van alleen naar de norm. Lukt dat niet, dan zijn er alternatieven: een ouder die mee-tekent of garant staat, een familiehypotheek voor het uitkoopbedrag, tijdelijk samen eigenaar blijven en de verdeling uitstellen, of een onderhandse lening als overbrugging. Let op: partneralimentatie telt mee als inkomen of als last, en afspraken over de woning horen in het echtscheidingsconvenant. Begin hiermee vóór het convenant wordt getekend.</p></details>
+  <h3 class="faqgroup">Andere routes en regelingen</h3>
   <details><summary>Wat kan SVn voor mij betekenen?</summary><p>SVn (Stimuleringsfonds Volkshuisvesting) verstrekt leningen namens gemeenten, provincies en andere partijen. De bekendste is de <b>Starterslening</b>: een aanvullende lening bovenop je hypotheek die het verschil overbrugt tussen de koopprijs en het bedrag dat je maximaal kunt lenen. De eerste drie jaar betaal je daarover geen rente en aflossing; daarna alleen als je inkomen dat toelaat. Voor huiseigenaren met overwaarde zijn er de <b>Verzilverlening</b>, waarmee je overwaarde gebruikt voor het aanpassen of verduurzamen van je woning zonder maandlasten, en de <b>Blijverslening</b> om langer zelfstandig thuis te kunnen wonen. Let op: je kunt deze leningen alleen aanvragen als jouw gemeente of provincie meedoet. Die bepaalt de voorwaarden, waarvoor je het geld mag gebruiken en hoeveel budget er is. De schuld bij een Verzilverlening groeit doordat de rente wordt bijgeschreven.</p></details>
-  <details><summary>Wat is een familiehypotheek?</summary><p>Bij een familiehypotheek leen je het geld voor je woning niet (alleen) bij een bank, maar bij familie, meestal je ouders. Dat kan voor het hele bedrag of als aanvulling op een bankhypotheek, bijvoorbeeld als je bij de bank net niet genoeg kunt lenen. Jullie leggen de afspraken vast in een leenovereenkomst: bedrag, rente, looptijd en aflossing. De rente moet zakelijk zijn, dus vergelijkbaar met wat een bank zou rekenen, anders kan de Belastingdienst het verschil als schenking zien. Onder voorwaarden is de rente aftrekbaar, onder meer als je de lening in maximaal 30 jaar minimaal annuïtair aflost en de lening doorgeeft aan de Belastingdienst. Voor de geldgever telt de lening als vermogen in box 3. Let op: een bank telt de familielening mee als verplichting, en de geldgever loopt risico als jij niet meer kunt betalen. Laat de overeenkomst opstellen of controleren door een adviseur of notaris.</p></details>
-  <details><summary>Wat is een omgekeerde familiehypotheek?</summary><p>Bij een gewone familiehypotheek lenen ouders geld aan hun kind. Bij een omgekeerde familiehypotheek is het andersom: kinderen (of andere familie) lenen geld aan hun ouders, met de woning van de ouders als onderpand. Zo kunnen ouders hun overwaarde gebruiken zonder te verhuizen en zonder bank. De rente wordt periodiek betaald of bijgeschreven en de lening wordt meestal afgelost bij verkoop van de woning of bij overlijden. De rente blijft in de familie in plaats van bij een bank. Let op: spreek een zakelijke rente af en leg alles vast bij de notaris, anders kan de Belastingdienst (een deel van) de lening als schenking zien. De gevolgen voor box 3, renteaftrek en erfbelasting hangen af van de invulling; laat dit vooraf fiscaal toetsen. En de kinderen moeten het geld lang kunnen missen.</p></details>
   <details><summary>Wat is een crowdfunding hypotheek?</summary><p>Bij een crowdfunding hypotheek komt de lening niet van één bank, maar van een groep investeerders die via een online platform samen het bedrag bijeenbrengen. De woning of het pand dient als onderpand en het platform regelt de hypotheekakte, de inning van rente en de aflossing. Het wordt vooral gebruikt door ondernemers en vastgoedbeleggers, of als tijdelijke oplossing wanneer een bank niet of niet snel genoeg financiert; voor een gewone woonhypotheek van een consument is het aanbod in Nederland beperkt. Let op: de rente en afsluitkosten zijn doorgaans hoger dan bij een bank, de looptijd is vaak kort (enkele jaren) met een groot bedrag aan het einde, en het is niet zeker dat de financiering wordt volgeschreven. Controleer altijd of het platform een vergunning heeft.</p></details>
-  <details><summary>Waarom krijg ik geen hypotheek?</summary><p>Veelvoorkomende redenen zijn een te laag of wisselend inkomen, een tijdelijk contract, ondernemerschap zonder voldoende jaarcijfers, een BKR-registratie, je leeftijd of een woning die de bank niet als onderpand accepteert. Bij elke reden horen andere alternatieven.</p></details>
-  <details><summary>Zijn alternatieve financieringen duurder dan een gewone hypotheek?</summary><p>Vaak wel. Partijen die meer risico accepteren, vragen daar meestal een hogere rente of vergoeding voor. Daarom is het belangrijk eerst te kijken of een reguliere hypotheek bij een andere geldverstrekker toch haalbaar is.</p></details>
-  <details><summary>Kan ik overwaarde opnemen zonder te verhuizen?</summary><p>Ja, dat kan op verschillende manieren, bijvoorbeeld met een opeethypotheek, deelverkoop, of verkoop en terughuur. De gevolgen verschillen sterk: bij sommige oplossingen blijf je eigenaar, bij andere word je huurder.</p></details>
-  <details><summary>Kan het ook met een BKR-registratie?</summary><p>Soms. Het hangt af van het soort registratie, of de achterstand is hersteld en hoe lang geleden dat is. Een lening moet altijd verantwoord zijn: als de lasten niet te dragen zijn, is financieren geen oplossing.</p></details>
+  <details><summary>Kan ik een uitbouw financieren zonder hypotheek?</summary><p>Ja, een uitbouw hoeft niet via een (hogere) hypotheek. De meest gebruikte routes: <b>eigen geld</b>, de goedkoopste oplossing zolang je een buffer overhoudt. <b>Een persoonlijke lening of verbouwingslening:</b> vast bedrag, vaste rente en looptijd, zonder notaris of taxatie. De rente is hoger dan bij een hypotheek, maar omdat het om verbetering van je eigen woning gaat, is de rente onder voorwaarden aftrekbaar. <b>Een familielening:</b> lenen bij familie tegen een zakelijke rente, vastgelegd in een overeenkomst. <b>Een onderhandse lening of crowdfunding</b> met de woning als onderpand, als een bank of kredietverstrekker je afwijst. <b>Regelingen voor een deel van de kosten:</b> voor isolatie of andere energiebesparing binnen de verbouwing bestaan aparte leningen en subsidies, en voor het levensloopbestendig maken (bijvoorbeeld een slaapkamer en badkamer beneden) kan de gemeente een Blijverslening of Verzilverlening aanbieden. Let op: ook zonder hypotheek toetst een kredietverstrekker je inkomen en BKR, en een lening wordt bij het BKR geregistreerd, wat je latere hypotheekruimte verlaagt. Geld lenen kost geld.</p></details>
+  <details><summary>Kan ik verduurzamen zonder mijn hypotheek te verhogen?</summary><p>Ja. Voor isolatie, een warmtepomp of zonnepanelen bestaan aparte regelingen. Het Nationaal Warmtefonds verstrekt leningen voor energiebesparende maatregelen tegen een lage rente; voor huishoudens met een lager inkomen kan die rente onder voorwaarden nul zijn, en het fonds is er ook voor mensen die elders geen lening krijgen, bijvoorbeeld door hun leeftijd. Via de landelijke subsidie ISDE krijg je een deel van de kosten van isolatie en warmtepompen terug. Veel gemeenten hebben daarnaast een eigen duurzaamheidslening of subsidie, vaak via SVn. Heb je overwaarde, dan kan een Verzilverlening ook voor verduurzaming worden gebruikt. Let op: vraag subsidies en leningen aan volgens de volgorde die de regeling voorschrijft, soms vóór en soms na de uitvoering, en reken na of de besparing opweegt tegen de lasten.</p></details>
+  <details><summary>Kan mijn werkgever mij een lening geven voor een woning?</summary><p>Dat kan, al doen niet veel werkgevers het. Bij een werkgeverslening of personeelslening leen je (een deel van) het bedrag van je werkgever, bijvoorbeeld als aanvulling op je hypotheek of voor een verbouwing. De rente moet zakelijk zijn; is die lager, dan kan de Belastingdienst het voordeel als loon belasten. Gebruik je de lening voor je eigen woning en voldoet die aan de voorwaarden, dan is de rente aftrekbaar. Let op: de lening wordt vaak direct opeisbaar als je uit dienst gaat, en je hypotheekverstrekker telt de lening mee als verplichting. Leg de afspraken schriftelijk vast.</p></details>
+  <details><summary>Kan ik een woonboot, recreatiewoning of woon-werkpand financieren?</summary><p>Ja, maar bij minder geldverstrekkers en vaak met strengere voorwaarden. <b>Woonboot:</b> enkele partijen financieren woonboten met een vaste ligplaats; de vergunning voor de ligplaats is bepalend en je brengt meestal meer eigen geld in. <b>Recreatiewoning:</b> gewone hypotheekverstrekkers financieren die zelden; gespecialiseerde aanbieders wel, tegen een hogere rente en een lager leenbedrag ten opzichte van de waarde. Permanente bewoning is meestal niet toegestaan en de rente is niet aftrekbaar. <b>Woon-werkpand:</b> is het zakelijke deel beperkt, dan kan een woonhypotheek; bij een groter zakelijk deel heb je een zakelijke of gemengde financiering nodig. <b>Wooncoöperatie of collectief bouwen (CPO):</b> financiering loopt vaak via de coöperatie of een gezamenlijke lening, met eigen spelregels. Voor al deze objecten kunnen ook een onderhandse lening of crowdfunding een route zijn.</p></details>
+  <h3 class="faqgroup">Over GeenHypotheek.nl</h3>
   <details><summary>Wat kost een verkenning?</summary><p>De eerste verkenning van je mogelijkheden is vrijblijvend. Voordat er kosten ontstaan, hoor je vooraf wat die zijn.</p></details>
+</div></section>
+
+<section id="over-ons"><div class="wrap over">
+  <h2>Wie zijn wij</h2>
+  <div>
+    <p class="groot">GeenHypotheek.nl bestaat uit een team van senior hypotheekadviseurs met jarenlange ervaring in hypotheken, de mogelijkheden daarbinnen en alternatieve financieringen.</p>
+    <p>Wij kennen de acceptatieregels van geldverstrekkers en weten waar een aanvraag op vastloopt. Daardoor zien wij snel of een reguliere hypotheek via een andere route toch haalbaar is, en zo niet, welk alternatief bij jouw situatie past. Je krijgt van ons een eerlijk beeld: wat kan, wat het kost en welke risico's erbij horen.</p>
+  </div>
 </div></section>
 
 <section id="contact"><div class="wrap contact">
@@ -371,7 +416,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:28px;padding
     </div>
     <div>
       <h3>Direct naar</h3>
-      <a href="#opties">Alle opties</a><a href="#werkwijze">Zo werkt het</a><a href="#overwaarde">Overwaarde berekenen</a><a href="#faq">Veelgestelde vragen</a>
+      <a href="#opties">Alle opties</a><a href="#werkwijze">Zo werkt het</a><a href="#overwaarde">Overwaarde berekenen</a><a href="#faq">Veelgestelde vragen</a><a href="#over-ons">Over ons</a>
     </div>
     <div>
       <h3>Contact</h3>
@@ -391,26 +436,26 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:28px;padding
   var FILTERS=[["alle","Alle opties"],["kopen","Woning kopen"],["overwaarde","Overwaarde opnemen"],["blijven","Verkopen en blijven wonen"],["afgewezen","Hypotheek afgewezen"],["zzp","Ondernemer / zzp"],["bkr","BKR-registratie"],["senior","Senioren"]];
   var LABEL={kopen:"Woning kopen",overwaarde:"Overwaarde",blijven:"Blijven wonen",afgewezen:"Na afwijzing",zzp:"Ondernemer",bkr:"BKR",senior:"Senioren"};
   var OPTIES=[
-   {i:"🏦",t:"Specialistische geldverstrekker",d:"Hypotheekverstrekkers die maatwerk leveren waar de grote banken nee zeggen, bijvoorbeeld bij wisselend inkomen, kort ondernemerschap of een herstelde betalingsachterstand.",tags:["kopen","afgewezen","zzp","bkr"],w:"De rente ligt doorgaans hoger dan bij een reguliere hypotheek."},
-   {i:"🤝",t:"Onderhandse lening van een investeerder",d:"Een particuliere of zakelijke investeerder verstrekt de lening met je woning als onderpand. Vaak sneller en flexibeler dan een bank.",tags:["kopen","overwaarde","afgewezen","zzp","bkr"],w:"Hogere rente en kosten, meestal een korte looptijd. Je hebt een plan nodig om de lening daarna af te lossen."},
-   {i:"👪",t:"Familiehypotheek",d:"Je leent (een deel van) het bedrag van ouders of andere familie. De voorwaarden spreek je onderling af en leg je vast.",tags:["kopen","overwaarde","afgewezen"],w:"Leg afspraken goed vast en hanteer een zakelijke rente vanwege de fiscale gevolgen. Houd rekening met familieverhoudingen."},
-   {i:"🔄",t:"Omgekeerde familiehypotheek",d:"Kinderen of andere familie lenen geld aan de ouders, met de woning van de ouders als onderpand. Ouders nemen zo overwaarde op zonder bank en zonder te verhuizen.",tags:["overwaarde","senior","afgewezen"],w:"Zakelijke rente en vastlegging bij de notaris zijn nodig vanwege schenk- en erfbelasting. De kinderen moeten het geld lang kunnen missen."},
-   {i:"👥",t:"Crowdfunding hypotheek",d:"Een groep investeerders financiert samen je lening via een online platform, met de woning of het pand als onderpand. Vooral gebruikt door ondernemers en als tijdelijke oplossing.",tags:["kopen","overwaarde","afgewezen","zzp"],w:"Hogere rente en kosten, korte looptijd en geen zekerheid dat de lening wordt volgeschreven. Voor consumenten is het aanbod beperkt; controleer de vergunning van het platform."},
-   {i:"🏛️",t:"Leningen via SVn en je gemeente",d:"SVn verstrekt namens gemeenten en provincies leningen zoals de Starterslening (overbrugt het verschil tussen koopprijs en je maximale hypotheek), de Verzilverlening (overwaarde gebruiken voor woningaanpassing of verduurzaming, zonder maandlasten) en de Blijverslening.",tags:["kopen","overwaarde","senior","afgewezen"],w:"Alleen in gemeenten en provincies die meedoen; die bepalen de voorwaarden, het doel van de lening en het budget. Op is op."},
-   {i:"♿",t:"Woning levensloopbestendig maken via de gemeente",d:"Voor aanpassingen zoals een traplift, drempelvrije badkamer of slapen en baden op de begane grond kun je bij de gemeente terecht: een Wmo-woningaanpassing, een Blijverslening of Verzilverlening via SVn, of een lokale subsidie.",tags:["senior","overwaarde"],w:"Vraag de Wmo-voorziening of lening aan vóórdat je gaat verbouwen. Regelingen, budget en eigen bijdrage verschillen per gemeente."},
-   {i:"🏡",t:"Mantelzorgwoning",d:"Een zelfstandige woonunit in de tuin of een verbouwd bijgebouw bij de woning van je kind of ouder. Zo woon je dicht bij elkaar zonder dat er een tweede woning gekocht hoeft te worden. Kopen, huren of leasen is mogelijk.",tags:["senior","afgewezen"],w:"Er moet sprake zijn van mantelzorg en de regels verschillen per gemeente. Als de mantelzorg stopt, mag de unit meestal niet meer bewoond worden. Check ook de gevolgen voor toeslagen en WOZ."},
-   {i:"✂️",t:"Woning splitsen",d:"Je splitst je woning in twee of meer zelfstandige woningen. Een deel verkoop je of financiert een familielid of vriend zelf, zodat je samen op dezelfde plek blijft wonen en er geld vrijkomt of de lasten worden gedeeld.",tags:["overwaarde","blijven","senior","kopen"],w:"Je hebt een vergunning van de gemeente en toestemming van je geldverstrekker nodig. Reken op verbouw-, notaris- en kadasterkosten, en bij splitsing in appartementsrechten ontstaat een VvE."},
-   {i:"🦘",t:"Kangoeroewoning en kangoeroehypotheek",d:"Twee huishoudens, meestal ouders en kind, wonen in één woning met twee zelfstandige wooneenheden. Met een kangoeroehypotheek vraag je de financiering samen aan en tellen de inkomens van beide huishoudens mee.",tags:["kopen","senior","afgewezen","blijven"],w:"Alle aanvragers zijn hoofdelijk aansprakelijk voor de hele schuld en maar een beperkt aantal geldverstrekkers biedt dit aan. Leg vast wat er gebeurt bij uitstappen, scheiding of overlijden."},
-   {i:"🧑‍🤝‍🧑",t:"Samen kopen met vrienden of familie",d:"Je koopt samen met vrienden, een broer of zus, je ouders of je kind een woning en vraagt samen de hypotheek aan. De inkomens en het eigen geld tellen samen mee, waardoor een woning haalbaar wordt die alleen buiten bereik ligt.",tags:["kopen","afgewezen"],w:"Iedereen is hoofdelijk aansprakelijk voor de hele hypotheek. Leg bij de notaris vast wie wat inbrengt en bezit, en wat er gebeurt als iemand wil uitstappen of overlijdt."},
-   {i:"✍️",t:"Garantstelling of mee-tekenen",d:"Een ouder of ander familielid staat garant of tekent mee, waardoor de geldverstrekker meer zekerheid heeft en wel wil financieren.",tags:["kopen","afgewezen"],w:"De garantsteller is aansprakelijk als jij niet kunt betalen en kan daardoor zelf minder lenen."},
-   {i:"🔑",t:"Verkoop en terughuur",d:"Je verkoopt je woning aan een investeerder en huurt deze direct terug. De overwaarde komt vrij en je blijft in je eigen huis wonen.",tags:["overwaarde","blijven","senior","bkr"],w:"Je bent geen eigenaar meer, de verkoopprijs ligt vaak onder de marktwaarde en de huur kan stijgen. Valt grotendeels buiten AFM-toezicht."},
-   {i:"🧩",t:"Deelverkoop van je woning",d:"Je verkoopt een deel van je woning aan een investeerder en blijft er wonen. Je ontvangt geld zonder een nieuwe lening af te sluiten.",tags:["overwaarde","blijven","senior"],w:"Je betaalt een gebruiksvergoeding en deelt een toekomstige waardestijging met de investeerder."},
-   {i:"🌱",t:"Grond verkopen en terug in erfpacht",d:"Je verkoopt de grond onder je woning en krijgt deze in erfpacht terug. Je blijft eigenaar van de woning en hebt minder financiering nodig.",tags:["kopen","overwaarde"],w:"Je betaalt jaarlijks canon, die vaak wordt geïndexeerd. Erfpacht kan de verkoopbaarheid en financierbaarheid beïnvloeden."},
-   {i:"⏳",t:"Overwaarde opnemen zonder maandlasten",d:"Met een opeet- of verzilveroplossing neem je overwaarde op, in één keer of periodiek. De rente wordt bijgeschreven op de schuld.",tags:["overwaarde","senior"],w:"De schuld groeit door rente op rente, waardoor er later minder overwaarde of erfenis overblijft."},
-   {i:"🌉",t:"Overbruggingsfinanciering",d:"Tijdelijke financiering waarmee je de overwaarde van je huidige woning gebruikt voor de aankoop van een volgende, voordat de oude verkocht is.",tags:["kopen","overwaarde"],w:"Je hebt tijdelijk dubbele lasten. Valt de verkoopopbrengst tegen, dan houd je mogelijk een restschuld over."},
-   {i:"📆",t:"Huurkoop",d:"Je betaalt de koopsom in termijnen en wordt eigenaar zodra alles is betaald. Je woont er al wel vanaf het begin.",tags:["kopen","afgewezen","bkr"],w:"Je wordt pas later eigenaar en de totale kosten zijn vaak hoog. Huurkoop moet via de notaris worden vastgelegd."},
-   {i:"🏷️",t:"Koopregelingen met korting",d:"Regelingen zoals Koopstart of Koopgarant verlagen het bedrag dat je zelf moet financieren.",tags:["kopen"],w:"Alleen beschikbaar bij deelnemende gemeenten of aanbieders. Bij verkoop deel je vaak de waardeontwikkeling of geldt een terugkoopregeling."},
-   {i:"💼",t:"Zakelijke financiering met woning als onderpand",d:"Als ondernemer gebruik je de overwaarde van je woning als zekerheid voor een zakelijke lening, bijvoorbeeld voor een investering.",tags:["overwaarde","zzp"],w:"Je privéwoning staat garant voor een zakelijk risico en je hebt minder bescherming dan bij een consumentenlening."}
+   {t:"Specialistische geldverstrekker",d:"Hypotheekverstrekkers die maatwerk leveren waar de grote banken nee zeggen, bijvoorbeeld bij wisselend inkomen, kort ondernemerschap of een herstelde betalingsachterstand.",tags:["kopen","afgewezen","zzp","bkr"],w:"De rente ligt doorgaans hoger dan bij een reguliere hypotheek."},
+   {t:"Onderhandse lening van een investeerder",d:"Een particuliere of zakelijke investeerder verstrekt de lening met je woning als onderpand. Vaak sneller en flexibeler dan een bank.",tags:["kopen","overwaarde","afgewezen","zzp","bkr"],w:"Hogere rente en kosten, meestal een korte looptijd. Je hebt een plan nodig om de lening daarna af te lossen."},
+   {t:"Familiehypotheek",d:"Je leent (een deel van) het bedrag van ouders of andere familie. De voorwaarden spreek je onderling af en leg je vast.",tags:["kopen","overwaarde","afgewezen"],w:"Leg afspraken goed vast en hanteer een zakelijke rente vanwege de fiscale gevolgen. Houd rekening met familieverhoudingen."},
+   {t:"Omgekeerde familiehypotheek",d:"Kinderen of andere familie lenen geld aan de ouders, met de woning van de ouders als onderpand. Ouders nemen zo overwaarde op zonder bank en zonder te verhuizen.",tags:["overwaarde","senior","afgewezen"],w:"Zakelijke rente en vastlegging bij de notaris zijn nodig vanwege schenk- en erfbelasting. De kinderen moeten het geld lang kunnen missen."},
+   {t:"Crowdfunding hypotheek",d:"Een groep investeerders financiert samen je lening via een online platform, met de woning of het pand als onderpand. Vooral gebruikt door ondernemers en als tijdelijke oplossing.",tags:["kopen","overwaarde","afgewezen","zzp"],w:"Hogere rente en kosten, korte looptijd en geen zekerheid dat de lening wordt volgeschreven. Voor consumenten is het aanbod beperkt; controleer de vergunning van het platform."},
+   {t:"Leningen via SVn en je gemeente",d:"SVn verstrekt namens gemeenten en provincies leningen zoals de Starterslening (overbrugt het verschil tussen koopprijs en je maximale hypotheek), de Verzilverlening (overwaarde gebruiken voor woningaanpassing of verduurzaming, zonder maandlasten) en de Blijverslening.",tags:["kopen","overwaarde","senior","afgewezen"],w:"Alleen in gemeenten en provincies die meedoen; die bepalen de voorwaarden, het doel van de lening en het budget. Op is op."},
+   {t:"Woning levensloopbestendig maken via de gemeente",d:"Voor aanpassingen zoals een traplift, drempelvrije badkamer of slapen en baden op de begane grond kun je bij de gemeente terecht: een Wmo-woningaanpassing, een Blijverslening of Verzilverlening via SVn, of een lokale subsidie.",tags:["senior","overwaarde"],w:"Vraag de Wmo-voorziening of lening aan vóórdat je gaat verbouwen. Regelingen, budget en eigen bijdrage verschillen per gemeente."},
+   {t:"Mantelzorgwoning",d:"Een zelfstandige woonunit in de tuin of een verbouwd bijgebouw bij de woning van je kind of ouder. Zo woon je dicht bij elkaar zonder dat er een tweede woning gekocht hoeft te worden. Kopen, huren of leasen is mogelijk.",tags:["senior","afgewezen"],w:"Er moet sprake zijn van mantelzorg en de regels verschillen per gemeente. Als de mantelzorg stopt, mag de unit meestal niet meer bewoond worden. Check ook de gevolgen voor toeslagen en WOZ."},
+   {t:"Woning splitsen",d:"Je splitst je woning in twee of meer zelfstandige woningen. Een deel verkoop je of financiert een familielid of vriend zelf, zodat je samen op dezelfde plek blijft wonen en er geld vrijkomt of de lasten worden gedeeld.",tags:["overwaarde","blijven","senior","kopen"],w:"Je hebt een vergunning van de gemeente en toestemming van je geldverstrekker nodig. Reken op verbouw-, notaris- en kadasterkosten, en bij splitsing in appartementsrechten ontstaat een VvE."},
+   {t:"Kangoeroewoning en kangoeroehypotheek",d:"Twee huishoudens, meestal ouders en kind, wonen in één woning met twee zelfstandige wooneenheden. Met een kangoeroehypotheek vraag je de financiering samen aan en tellen de inkomens van beide huishoudens mee.",tags:["kopen","senior","afgewezen","blijven"],w:"Alle aanvragers zijn hoofdelijk aansprakelijk voor de hele schuld en maar een beperkt aantal geldverstrekkers biedt dit aan. Leg vast wat er gebeurt bij uitstappen, scheiding of overlijden."},
+   {t:"Samen kopen met vrienden of familie",d:"Je koopt samen met vrienden, een broer of zus, je ouders of je kind een woning en vraagt samen de hypotheek aan. De inkomens en het eigen geld tellen samen mee, waardoor een woning haalbaar wordt die alleen buiten bereik ligt.",tags:["kopen","afgewezen"],w:"Iedereen is hoofdelijk aansprakelijk voor de hele hypotheek. Leg bij de notaris vast wie wat inbrengt en bezit, en wat er gebeurt als iemand wil uitstappen of overlijdt."},
+   {t:"Garantstelling of mee-tekenen",d:"Een ouder of ander familielid staat garant of tekent mee, waardoor de geldverstrekker meer zekerheid heeft en wel wil financieren.",tags:["kopen","afgewezen"],w:"De garantsteller is aansprakelijk als jij niet kunt betalen en kan daardoor zelf minder lenen."},
+   {t:"Verkoop en terughuur",d:"Je verkoopt je woning aan een investeerder en huurt deze direct terug. De overwaarde komt vrij en je blijft in je eigen huis wonen.",tags:["overwaarde","blijven","senior","bkr"],w:"Je bent geen eigenaar meer, de verkoopprijs ligt vaak onder de marktwaarde en de huur kan stijgen. Valt grotendeels buiten AFM-toezicht."},
+   {t:"Deelverkoop van je woning",d:"Je verkoopt een deel van je woning aan een investeerder en blijft er wonen. Je ontvangt geld zonder een nieuwe lening af te sluiten.",tags:["overwaarde","blijven","senior"],w:"Je betaalt een gebruiksvergoeding en deelt een toekomstige waardestijging met de investeerder."},
+   {t:"Grond verkopen en terug in erfpacht",d:"Je verkoopt de grond onder je woning en krijgt deze in erfpacht terug. Je blijft eigenaar van de woning en hebt minder financiering nodig.",tags:["kopen","overwaarde"],w:"Je betaalt jaarlijks canon, die vaak wordt geïndexeerd. Erfpacht kan de verkoopbaarheid en financierbaarheid beïnvloeden."},
+   {t:"Overwaarde opnemen zonder maandlasten",d:"Met een opeet- of verzilveroplossing neem je overwaarde op, in één keer of periodiek. De rente wordt bijgeschreven op de schuld.",tags:["overwaarde","senior"],w:"De schuld groeit door rente op rente, waardoor er later minder overwaarde of erfenis overblijft."},
+   {t:"Overbruggingsfinanciering",d:"Tijdelijke financiering waarmee je de overwaarde van je huidige woning gebruikt voor de aankoop van een volgende, voordat de oude verkocht is.",tags:["kopen","overwaarde"],w:"Je hebt tijdelijk dubbele lasten. Valt de verkoopopbrengst tegen, dan houd je mogelijk een restschuld over."},
+   {t:"Huurkoop",d:"Je betaalt de koopsom in termijnen en wordt eigenaar zodra alles is betaald. Je woont er al wel vanaf het begin.",tags:["kopen","afgewezen","bkr"],w:"Je wordt pas later eigenaar en de totale kosten zijn vaak hoog. Huurkoop moet via de notaris worden vastgelegd."},
+   {t:"Koopregelingen met korting",d:"Regelingen zoals Koopstart of Koopgarant verlagen het bedrag dat je zelf moet financieren.",tags:["kopen"],w:"Alleen beschikbaar bij deelnemende gemeenten of aanbieders. Bij verkoop deel je vaak de waardeontwikkeling of geldt een terugkoopregeling."},
+   {t:"Zakelijke financiering met woning als onderpand",d:"Als ondernemer gebruik je de overwaarde van je woning als zekerheid voor een zakelijke lening, bijvoorbeeld voor een investering.",tags:["overwaarde","zzp"],w:"Je privéwoning staat garant voor een zakelijk risico en je hebt minder bescherming dan bij een consumentenlening."}
   ];
   var actief="alle", fEl=document.getElementById("filters"), oEl=document.getElementById("options"), cEl=document.getElementById("count");
   function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
@@ -419,9 +464,9 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:28px;padding
     var lijst=OPTIES.filter(function(o){return actief==="alle"||o.tags.indexOf(actief)>-1});
     cEl.textContent=lijst.length+" van "+OPTIES.length+" opties"+(actief==="alle"?"":" passen bij deze situatie");
     oEl.innerHTML=lijst.map(function(o){
-      return '<article class="opt"><div class="ico" aria-hidden="true">'+o.i+'</div><h3>'+esc(o.t)+'</h3><p>'+esc(o.d)+'</p><div class="tags">'+
+      return '<article class="opt"><h3>'+esc(o.t)+'</h3><p>'+esc(o.d)+'</p><div class="tags">'+
         o.tags.map(function(t){return '<span class="tag">'+LABEL[t]+'</span>'}).join("")+
-        '</div><div class="warn"><b>Let op:</b> '+esc(o.w)+'</div><a href="#contact" data-optie="'+esc(o.t)+'">Bespreek deze optie ›</a></article>';
+        '</div><div class="warn"><b>Let op:</b> '+esc(o.w)+'</div><a href="#contact" data-optie="'+esc(o.t)+'">Bespreek deze optie →</a></article>';
     }).join("");
   }
   function kies(f,scroll){actief=f;render();if(scroll)document.getElementById("opties").scrollIntoView()}
@@ -461,6 +506,11 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:28px;padding
     msg.textContent="Je e-mailprogramma wordt geopend met je aanvraag. Verstuur de e-mail om de aanvraag af te ronden.";
     window.location.href="mailto:info@geenhypotheek.nl?subject="+encodeURIComponent("Aanvraag verkenning via GeenHypotheek.nl")+"&body="+encodeURIComponent(body);
   });
+  // FAQ-gegevens voor zoekmachines
+  var ld=document.createElement("script");ld.type="application/ld+json";
+  ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:[].map.call(document.querySelectorAll("#faq details"),function(d){
+    return {"@type":"Question",name:d.querySelector("summary").textContent,acceptedAnswer:{"@type":"Answer",text:d.querySelector("p").textContent}}})});
+  document.head.appendChild(ld);
   document.getElementById("jaar").textContent=new Date().getFullYear();
 })();
 </script>
