@@ -20,7 +20,7 @@ h1{font-size:clamp(1.8rem,4vw,2.7rem)}
 h2{font-size:clamp(1.4rem,3vw,2rem)}
 h3{font-size:1.1rem}
 .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-section{padding:56px 0}
+section{padding:56px 0;scroll-margin-top:68px}
 .lead{color:var(--muted);font-size:1.08rem;max-width:720px}
 .btn{display:inline-block;border:0;border-radius:6px;padding:13px 22px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;transition:background .15s}
 .btn-green{background:var(--green);color:#fff}.btn-green:hover{background:var(--green-d)}
@@ -99,6 +99,19 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none;bo
 .bar div{height:100%;background:var(--green);width:0;transition:width .3s}
 .result small{color:#a9c3de}
 
+/* afwijzing */
+.stap{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin-top:20px}
+.stap h3{display:flex;align-items:center;gap:12px;font-size:1.2rem}
+.stap h3 .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;font-size:1rem}
+.stap p{color:var(--muted);margin:0 0 12px}
+.stap ul{margin:0;padding-left:20px}.stap li{margin:7px 0}
+.tbl{overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;min-width:520px}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px;font-size:.93rem}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{font-weight:700;color:var(--navy);width:34%}
+.tbl tr:nth-child(even) td{background:var(--bg)}
+
 /* faq */
 details{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;padding:0 18px}
 summary{cursor:pointer;font-weight:700;color:var(--navy);padding:15px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
@@ -148,7 +161,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:28px;padding
   <button id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
   <nav id="nav">
     <a href="#opties">Alle opties</a>
-    <a href="#werkwijze">Zo werkt het</a>
+    <a href="#afgewezen">Afgewezen, wat nu?</a>
     <a href="#overwaarde">Overwaarde berekenen</a>
     <a href="#faq">Veelgestelde vragen</a>
     <a class="btn btn-green" href="#contact">Gratis verkenning</a>
@@ -195,6 +208,47 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:28px;padding
   <p id="count" aria-live="polite"></p>
   <div class="options" id="options"></div>
   <div class="notice"><b>Goed om te weten.</b> Niet elke optie is voor iedereen beschikbaar of verstandig. Of een oplossing passend is, hangt af van je persoonlijke en financiële situatie. Deze pagina is algemene informatie en geen persoonlijk advies. Sommige oplossingen, zoals verkoop en terughuur, zijn geen financieel product en vallen daardoor niet of maar gedeeltelijk onder toezicht van de AFM.</div>
+</div></section>
+
+<section id="afgewezen"><div class="wrap" style="max-width:940px">
+  <h2>Hypotheek afgewezen, wat nu?</h2>
+  <p class="lead">Een hypotheekafwijzing is frustrerend, maar het is zelden een definitief einde aan je woonplannen. Vaak gaat het niet om "nooit", maar om <b>nu niet</b>, of om <b>de verkeerde route of geldverstrekker</b>. De belangrijkste stap is eerst achterhalen <b>waarom</b> de aanvraag is afgewezen, en pas daarna je vervolgroute kiezen.</p>
+
+  <div class="stap"><h3><span class="n">1</span>Zet de exacte afwijsgrond op een rij</h3>
+    <p>Vraag je adviseur of geldverstrekker om de concrete reden. Die valt meestal in een van deze categorieën:</p>
+    <ul>
+      <li><b>Inkomen / leencapaciteit:</b> toetsinkomen te laag, variabele beloning niet meegeteld, of flexcontract/ondernemersjaren nog niet rond.</li>
+      <li><b>Bestaande verplichtingen:</b> studieschuld (DUO), doorlopend krediet, private lease, creditcards of alimentatie drukken de woonquote.</li>
+      <li><b>Onderpand / VvE / taxatie:</b> koopsom boven marktwaarde, achterstallig onderhoud, funderingsrisico, erfpachtvoorwaarden of een zwakke VvE (te lage reserve of ontbrekend MJOP).</li>
+      <li><b>BKR of risicoprofiel:</b> (codering bij) BKR, betalingsachterstanden of een te hoge loan-to-value zonder eigen geld.</li>
+    </ul>
+  </div>
+
+  <div class="stap"><h3><span class="n">2</span>Kies de route die bij jouw oorzaak past</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Oorzaak</th><th>Concrete vervolgstap</th></tr></thead>
+      <tbody>
+        <tr><td>Krappe leencapaciteit / inkomensvorm</td><td>Laat je toetsinkomen herberekenen (overwerk, bonus, perspectiefverklaring, of bij ondernemers: 1–3 jaar cijfers en alternatieve geldverstrekkers).</td></tr>
+        <tr><td>Te veel maandlasten</td><td>Los kleine leningen en creditcards af, check of een studieschuld echt op het hoogste niveau wordt meegeteld, en bereken het effect op je maximale leenbedrag.</td></tr>
+        <tr><td>Probleem met het pand of de VvE</td><td>Schakel over naar een ander object, onderhandel over de prijs, of vraag een second opinion op de taxatie of VvE-stukken.</td></tr>
+        <tr><td>BKR / recente dip</td><td>Bouw een schone betaalhistorie op en plan een hertoetsing op een concreet moment.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="stap"><h3><span class="n">3</span>Alternatieven als kopen nu echt niet lukt</h3>
+    <ul>
+      <li><b>Huren met een plan:</b> kies tijdelijk voor lagere woonlasten en gebruik het verschil om eigen geld op te bouwen (voor overbieden, kosten koper of aflossen van schulden).</li>
+      <li><b>Familiehypotheek / schenking:</b> denk aan een familiebankconstructie of een schenking binnen de fiscale regels. Let erop dat dit altijd marktconform en fiscaal en juridisch goed wordt ingericht.</li>
+      <li><b>Startersregelingen (lokaal):</b> kijk of jouw gemeente of regio een starterslening of koopconstructie kent.</li>
+      <li><b>Samen kopen / herstructureren:</b> soms helpt het om eerst een bestaande schuld of leasecontract af te ronden voordat je opnieuw instapt.</li>
+    </ul>
+    <p style="margin:14px 0 0"><a href="#opties" data-go="afgewezen"><b>Bekijk alle opties na een afwijzing ›</b></a></p>
+  </div>
+
+  <div class="stap"><h3><span class="n">4</span>Doe een second opinion (met brondata)</h3>
+    <p style="margin:0">Als je bij één bank of label bent afgewezen, zegt dat niet alles over de hele markt. Neem je meest recente loonstroken of jaarcijfers, BKR-overzicht, eventuele DUO-gegevens en (bij een specifiek huis) taxatie- en VvE-stukken mee naar een onafhankelijke adviseur voor een gerichte herberekening.</p>
+  </div>
 </div></section>
 
 <section id="overwaarde"><div class="wrap">
