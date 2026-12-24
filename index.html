@@ -162,6 +162,8 @@ details p{margin:0 0 26px;max-width:72ch}
 .over{display:grid;grid-template-columns:.7fr 1.3fr;gap:56px}
 .over p{max-width:62ch;margin:0 0 1em}
 .over .checks{margin:0 0 1.2em}
+.over p.nvhp{display:flex;align-items:center;gap:22px;border:1px solid var(--line);border-radius:28px;padding:16px 22px;margin-top:1.4em;background:#fff}
+.over p.nvhp img{width:110px;height:110px;flex:none}
 .over p.groot{font-stretch:85%;font-weight:700;font-size:clamp(1.4rem,2.3vw,1.8rem);line-height:1.25;max-width:32ch}
 .adv{display:grid;grid-template-columns:300px 1fr;gap:44px;align-items:center;background:linear-gradient(160deg,var(--blauw),var(--sky) 70%,#e4edf4);border-radius:48px;padding:36px;margin-top:36px}
 .adv img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:32px;display:block}
@@ -274,7 +276,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.18);margin-top:44px;padding
   <div class="filters" id="filters" role="group" aria-label="Filter opties"></div>
   <p id="count" aria-live="polite"></p>
   <div class="options" id="options"></div>
-  <div class="notice"><b>Goed om te weten.</b> Niet elke optie is voor iedereen beschikbaar of verstandig. Of een oplossing passend is, hangt af van je persoonlijke en financiële situatie. Deze pagina is algemene informatie en geen persoonlijk advies. Sommige oplossingen, zoals verkoop en terughuur, zijn geen financieel product en vallen daardoor niet of maar gedeeltelijk onder toezicht van de AFM.</div>
+  <div class="notice"><b>Goed om te weten.</b> GeenHypotheek.nl geeft zelf geen advies. Niet elke optie is voor iedereen beschikbaar of verstandig. Of een oplossing passend is, hangt af van je persoonlijke en financiële situatie. Deze pagina is algemene informatie en geen persoonlijk advies. Sommige oplossingen, zoals verkoop en terughuur, zijn geen financieel product en vallen daardoor niet of maar gedeeltelijk onder toezicht van de AFM.</div>
 </div></section>
 
 <section id="afgewezen"><div class="wrap" style="max-width:940px">
@@ -407,7 +409,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.18);margin-top:44px;padding
   <details><summary>Kan mijn werkgever mij een lening geven voor een woning?</summary><p>Dat kan, al doen niet veel werkgevers het. Bij een werkgeverslening of personeelslening leen je (een deel van) het bedrag van je werkgever, bijvoorbeeld als aanvulling op je hypotheek of voor een verbouwing. De rente moet zakelijk zijn; is die lager, dan kan de Belastingdienst het voordeel als loon belasten. Gebruik je de lening voor je eigen woning en voldoet die aan de voorwaarden, dan is de rente aftrekbaar. Let op: de lening wordt vaak direct opeisbaar als je uit dienst gaat, en je hypotheekverstrekker telt de lening mee als verplichting. Leg de afspraken schriftelijk vast.</p></details>
   <details><summary>Kan ik een woonboot, recreatiewoning of woon-werkpand financieren?</summary><p>Ja, maar bij minder geldverstrekkers en vaak met strengere voorwaarden. <b>Woonboot:</b> enkele partijen financieren woonboten met een vaste ligplaats; de vergunning voor de ligplaats is bepalend en je brengt meestal meer eigen geld in. <b>Recreatiewoning:</b> gewone hypotheekverstrekkers financieren die zelden; gespecialiseerde aanbieders wel, tegen een hogere rente en een lager leenbedrag ten opzichte van de waarde. Permanente bewoning is meestal niet toegestaan en de rente is niet aftrekbaar. <b>Woon-werkpand:</b> is het zakelijke deel beperkt, dan kan een woonhypotheek; bij een groter zakelijk deel heb je een zakelijke of gemengde financiering nodig. <b>Wooncoöperatie of collectief bouwen (CPO):</b> financiering loopt vaak via de coöperatie of een gezamenlijke lening, met eigen spelregels. Voor al deze objecten kunnen ook een onderhandse lening of crowdfunding een route zijn.</p></details>
   <h3 class="faqgroup">Over GeenHypotheek.nl</h3>
-  <details><summary>Wie geeft het advies?</summary><p>Advies via GeenHypotheek.nl wordt uitsluitend gegeven door onafhankelijke Erkend Hypothecair Planners (EHP) die zijn aangesloten bij Hypothecairplanner.nl. Op dit moment is dat Nobel financieel advies. GeenHypotheek.nl zelf geeft algemene informatie; het persoonlijke advies en de bemiddeling zijn de verantwoordelijkheid van de adviseur die je helpt.</p></details>
+  <details><summary>Wie geeft het advies?</summary><p>Advies via GeenHypotheek.nl wordt uitsluitend gegeven door onafhankelijke Erkend Hypothecair Planners (EHP) die zijn aangesloten bij Hypothecairplanner.nl. Op dit moment is dat Nobel financieel advies. GeenHypotheek.nl is een informatieplatform: het platform zelf geeft geen advies, bemiddelt niet en heeft daarom geen vergunning van de AFM. Persoonlijk advies en bemiddeling krijg je alleen van de Erkend Hypothecair Planner die je helpt; die werkt onder een eigen AFM-vergunning en is daar zelf verantwoordelijk voor.</p></details>
   <details><summary>Wat kost het?</summary><p>Advies kost geld, en dat hoor je vooraf. De intake van je dossier kost € 695,-. Daarbovenop komen advies- en bemiddelingskosten als je na de intake verder wilt met een oplossing. Hoe hoog die zijn hangt af van je situatie en het soort financiering; je krijgt daarvan vooraf een schriftelijke opgave en er gebeurt niets zonder jouw akkoord. Meer uitleg staat onder <a href="#kosten">Wat kost het?</a></p></details>
 </div></section>
 
@@ -418,7 +420,8 @@ footer .legal{border-top:1px solid rgba(255,255,255,.18);margin-top:44px;padding
       <p class="groot">Op GeenHypotheek.nl krijg je uitsluitend advies van onafhankelijke Erkend Hypothecair Planners (EHP) die zijn aangesloten bij Hypothecairplanner.nl.</p>
       <p>Een Erkend Hypothecair Planner is een hypotheekadviseur met een aanvullende erkenning op het gebied van hypothecaire planning. De aangesloten adviseurs zijn senior hypotheekadviseurs met jarenlange ervaring in hypotheken, de mogelijkheden daarbinnen en alternatieve financieringen.</p>
       <p>Zij kennen de acceptatieregels van geldverstrekkers en weten waar een aanvraag op vastloopt. Daardoor zien zij snel of een reguliere hypotheek via een andere route toch haalbaar is, en zo niet, welk alternatief bij jouw situatie past. Je krijgt een eerlijk beeld: wat kan, wat het kost en welke risico's erbij horen.</p>
-      <p><a href="https://www.hypothecairplanner.nl/" target="_blank" rel="noopener"><b>Meer over de Erkend Hypothecair Planner op Hypothecairplanner.nl →</b></a></p>
+      <p><b>GeenHypotheek.nl zelf geeft geen advies en heeft dus geen AFM-vergunning.</b> Het platform geeft algemene informatie en brengt je in contact. Advies wordt alleen gegeven door Erkend Hypothecair Planners, die elk onder een eigen AFM-vergunning werken.</p>
+      <p class="nvhp"><img src="img/nvhp.png" width="250" height="250" alt="Logo NVHP, Nederlandse Vereniging van Hypothecair Planners"><span>De adviseurs op dit platform zijn aangesloten bij de NVHP, de Nederlandse Vereniging van Hypothecair Planners.<br><a href="https://www.hypothecairplanner.nl/" target="_blank" rel="noopener"><b>Meer op Hypothecairplanner.nl →</b></a></span></p>
     </div>
   </div>
 
@@ -460,17 +463,16 @@ footer .legal{border-top:1px solid rgba(255,255,255,.18);margin-top:44px;padding
 </div></section>
 
 <section id="voor-adviseurs" class="alt"><div class="wrap over">
-  <h2>Ben je Erkend Hypothecair Planner?</h2>
+  <h2>Ben je ook Hypothecair Planner?</h2>
   <div>
-    <p class="groot">Doe mee aan GeenHypotheek.nl en help mensen die bij een standaard hypotheek vastlopen.</p>
-    <p>Dit platform groeit met adviseurs die dezelfde maatstaf hanteren. We nodigen Erkend Hypothecair Planners uit om zich aan te sluiten als je:</p>
+    <p class="groot">Ben je ook Erkend Hypothecair Planner en wil je deelnemen aan dit platform? Stuur een mail naar <a href="mailto:info@n-fa.nl?subject=Deelname%20aan%20GeenHypotheek.nl">info@n-fa.nl</a>.</p>
     <ul class="checks">
-      <li>Erkend Hypothecair Planner (EHP) bent en bent aangesloten bij Hypothecairplanner.nl</li>
-      <li>onafhankelijk adviseert en een eigen Wft-vergunning hebt of onder een vergunning werkt</li>
-      <li>ervaring hebt met maatwerk en alternatieve financieringen</li>
+      <li>Er zijn geen kosten aan deelname verbonden</li>
+      <li>Geef in je mail ook door wat je specialisme is</li>
+      <li>Voor onafhankelijke Erkend Hypothecair Planners, aangesloten bij Hypothecairplanner.nl</li>
     </ul>
-    <p>Aangesloten adviseurs krijgen een eigen vermelding met foto en contactgegevens en behandelen aanvragen van bezoekers. Het advies en de bemiddeling blijven jouw eigen verantwoordelijkheid.</p>
-    <a class="btn btn-green" href="mailto:info@n-fa.nl?subject=Aanmelding%20als%20adviseur%20op%20GeenHypotheek.nl">Meld je aan als adviseur</a>
+    <p>Deelnemende adviseurs krijgen een eigen vermelding met foto, specialisme en contactgegevens. Het advies en de bemiddeling blijven de eigen verantwoordelijkheid van de adviseur.</p>
+    <a class="btn btn-green" href="mailto:info@n-fa.nl?subject=Deelname%20aan%20GeenHypotheek.nl&amp;body=Naam%3A%0AKantoor%3A%0ASpecialisme%3A%0ATelefoon%3A%0A">Mail je aanmelding</a>
   </div>
 </div></section>
 
@@ -523,12 +525,12 @@ footer .legal{border-top:1px solid rgba(255,255,255,.18);margin-top:44px;padding
       <a href="tel:+31852130371">085 213 03 71</a>
       <a href="mailto:info@n-fa.nl">info@n-fa.nl</a>
       <a href="https://www.nobelfinancieeladvies.nl/" target="_blank" rel="noopener">nobelfinancieeladvies.nl</a>
-      <span class="todo">[KvK-nummer] · [AFM-vergunningnummer]</span>
+      <span class="todo">[KvK-nummer platform]</span>
     </div>
   </div>
   <div class="legal">
-    Let op! Geld lenen kost geld. De informatie op deze website is algemeen van aard en geen persoonlijk advies. Aan de berekening kunnen geen rechten worden ontleend.
-    <br>© <span id="jaar"></span> GeenHypotheek.nl · <span class="todo">[privacyverklaring] · [dienstenwijzer] · [klachtenregeling/Kifid]</span>
+    Let op! Geld lenen kost geld. GeenHypotheek.nl is een informatieplatform, geeft zelf geen advies en heeft geen AFM-vergunning. Advies en bemiddeling worden uitsluitend verzorgd door Erkend Hypothecair Planners met een eigen AFM-vergunning. De informatie op deze website is algemeen van aard en geen persoonlijk advies. Aan de berekening kunnen geen rechten worden ontleend.
+    <br>© <span id="jaar"></span> GeenHypotheek.nl · <span class="todo">[privacyverklaring]</span>
   </div>
 </div></footer>
 
