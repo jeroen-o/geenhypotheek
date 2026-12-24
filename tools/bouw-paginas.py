@@ -18,7 +18,7 @@ for m in re.finditer(r'^   (\{(?:u:"[^"]*",)?t:".*\}),?$', src, flags=re.M):
 assert len(OPT) == 20, len(OPT)
 LABEL = {"kopen":"Woning kopen","overwaarde":"Overwaarde","blijven":"Blijven wonen","afgewezen":"Na afwijzing","zzp":"Ondernemer","bkr":"BKR","senior":"Senioren"}
 FAQ = [(html.unescape(q), strip_meer(a)) for q, a in re.findall(r'<details(?: open)?><summary>(.*?)</summary><p>(.*?)</p></details>', src)]
-assert len(FAQ) == 36, len(FAQ)
+assert len(FAQ) == 37, len(FAQ)
 def faq(prefix):
     r = [x for x in FAQ if x[0].startswith(prefix)]
     assert len(r) == 1, prefix
@@ -61,7 +61,7 @@ def tag(t): return [i for i, o in enumerate(OPT) if t in o["tags"]]
 S = [
  ("hypotheek-afgewezen","Hypotheek afgewezen, wat nu?","Hypotheek afgewezen, wat nu? Stappenplan en opties","Is je hypotheek afgewezen? Lees in vier stappen wat je kunt doen: de afwijsgrond achterhalen, de juiste route kiezen en welke alternatieven er zijn.",["Ik kan geen hypotheek krijgen","De bank wil me geen hypotheek geven","Waarom krijg ik geen hypotheek?"],tag("afgewezen"),"Opties na een afwijzing","afgewezen","Stappenplan na een afwijzing",["alternatieven-voor-een-hypotheek","hypotheek-met-bkr","hypotheek-zzp-of-tijdelijk-contract"]),
  ("alternatieven-voor-een-hypotheek","Alternatieven als je geen hypotheek kunt krijgen","Alternatieven voor een hypotheek: alle opties op een rij","Geen reguliere hypotheek? Bekijk alle alternatieven om toch te kopen of anders te wonen, van familiehypotheek en huurkoop tot kangoeroewoning.",["Welke alternatieven zijn er","Zijn alternatieve financieringen duurder"],list(range(20)),"Alle financieringsopties","alternatieven","Koopvormen en woonvormen op een rij",["hypotheek-afgewezen","overwaarde-opnemen"]),
- ("overwaarde-opnemen","Overwaarde opnemen: welke mogelijkheden zijn er?","Overwaarde opnemen: alle mogelijkheden op een rij","Kun je de overwaarde van je woning opnemen, ook zonder te verhuizen of je hypotheek te verhogen? Bekijk de mogelijkheden en de risico's.",["Kan ik de overwaarde opnemen?","Kan ik overwaarde opnemen zonder te verhuizen?","Kan ik met mijn overwaarde mijn kinderen"],tag("overwaarde"),"Manieren om overwaarde op te nemen",None,None,["te-oud-voor-een-hypotheek","aflossingsvrije-hypotheek-loopt-af"]),
+ ("overwaarde-opnemen","Overwaarde opnemen: welke mogelijkheden zijn er?","Overwaarde opnemen: alle mogelijkheden op een rij","Kun je de overwaarde van je woning opnemen, ook zonder te verhuizen of je hypotheek te verhogen? Bekijk de mogelijkheden en de risico's.",["Kan ik de overwaarde opnemen?","Kan ik overwaarde opnemen zonder te verhuizen?","Kan ik met mijn overwaarde mijn kinderen"],tag("overwaarde"),"Manieren om overwaarde op te nemen",None,None,["overwaardeconstructies","te-oud-voor-een-hypotheek","aflossingsvrije-hypotheek-loopt-af"]),
  ("hypotheek-met-bkr","Hypotheek met een BKR-registratie","Hypotheek met BKR-registratie: wat kan er nog?","Kun je een hypotheek krijgen met een BKR-registratie of codering? Lees wanneer het kan, wat geldverstrekkers beoordelen en welke opties er zijn.",["Kan het ook met een BKR-registratie?"],tag("bkr"),"Opties bij een BKR-registratie",None,None,["hypotheek-afgewezen","betalingsachterstand-hypotheek"]),
  ("hypotheek-zzp-of-tijdelijk-contract","Hypotheek als zzp'er, met tijdelijk contract of ander inkomen","Hypotheek als zzp'er of met tijdelijk contract","Zzp'er, tijdelijk contract, uitkering of buitenlands inkomen: lees wat er mogelijk is voor een hypotheek als je inkomen niet standaard is.",["Mijn inkomen is niet standaard"],tag("zzp"),"Opties voor ondernemers en zzp'ers",None,None,["hypotheek-afgewezen","alternatieven-voor-een-hypotheek"]),
  ("te-oud-voor-een-hypotheek","Ben ik te oud voor een hypotheek?","Te oud voor een hypotheek? Dit kan er op latere leeftijd","Er is geen wettelijke maximumleeftijd voor een hypotheek. Lees waar geldverstrekkers op letten en welke opties er zijn voor senioren.",["Ben ik te oud"],tag("senior"),"Opties voor senioren",None,None,["overwaarde-opnemen","aflossingsvrije-hypotheek-loopt-af"]),
@@ -76,6 +76,7 @@ S = [
  ("starterslening","Starterslening: extra lenen als starter via je gemeente","Starterslening: voorwaarden, aanvragen en risico's","Met de Starterslening van SVn en je gemeente overbrug je het verschil tussen koopprijs en maximale hypotheek. Lees hoe het werkt en wie in aanmerking komt.",["Wat is een Starterslening?"],[5,18,2,11],"Andere opties voor starters",None,None,["hypotheek-afgewezen","alternatieven-voor-een-hypotheek"]),
  ("verzilverlening","Verzilverlening: je woning aanpassen met overwaarde, zonder maandlasten","Verzilverlening: voorwaarden, aanvragen en risico's","Met de Verzilverlening van SVn en je gemeente gebruik je overwaarde om je woning aan te passen of te verduurzamen, zonder maandlasten. Lees hoe het werkt.",["Wat is een Verzilverlening?"],[5,6,15,3],"Vergelijkbare opties",None,None,["blijverslening","overwaarde-opnemen","te-oud-voor-een-hypotheek","verduurzamen-zonder-hypotheek"]),
  ("blijverslening","Blijverslening: je woning aanpassen om langer thuis te wonen","Blijverslening: voorwaarden, aanvragen en risico's","Met de Blijverslening van SVn en je gemeente maak je je woning levensloopbestendig. Lees hoe de lening werkt, welke vormen er zijn en wie in aanmerking komt.",["Wat is een Blijverslening?"],[6,5,7,15],"Vergelijkbare opties",None,None,["verzilverlening","te-oud-voor-een-hypotheek","overwaarde-opnemen"]),
+ ("overwaardeconstructies","Overwaardeconstructies: de opties, de valkuilen en box 3","Overwaardeconstructies: opties, valkuilen en box 3","Alle constructies om overwaarde op te nemen naast elkaar, met de valkuilen en een rekenvoorbeeld van de box 3-belasting over een woning van € 600.000.",["Welke overwaardeconstructies zijn er?"],[15,3,13,12,14],"De constructies uitgelicht",None,None,["overwaarde-opnemen","verzilverlening","te-oud-voor-een-hypotheek","aflossingsvrije-hypotheek-loopt-af"]),
  ("kosten","Wat kost advies via GeenHypotheek.nl?","Kosten van advies via GeenHypotheek.nl","Het eerste korte gesprek is gratis. De intake van je dossier kost € 695,-. Daarbovenop komen advies- en bemiddelingskosten. Lees hoe het werkt.",["Wat kost het?","Wie geeft het advies?"],[],None,"kosten","Zo zijn de kosten opgebouwd",["hypotheek-afgewezen","alternatieven-voor-een-hypotheek"]),
 ]
 TITEL = {o[0]: o[2] for o in O}; TITEL.update({s[0]: s[1] for s in S})
@@ -188,7 +189,7 @@ for i, (slug, naam, h1, title, desc, fq) in enumerate(O):
         vragen.append((kop, tx))
         body += '  <h2>%s</h2>\n  %s\n' % (html.escape(kop), tx)
     assert vragen, slug
-    rel = (["starterslening"] if slug in ("svn-lening", "koopregelingen") else []) + (["verzilverlening"] if slug in ("svn-lening", "woning-levensloopbestendig-maken", "opeethypotheek") else []) + (["blijverslening"] if slug in ("svn-lening", "woning-levensloopbestendig-maken", "mantelzorgwoning") else []) + [TAGPAGINA[t] for t in o["tags"] if t in TAGPAGINA] + ["alternatieven-voor-een-hypotheek"]
+    rel = (["starterslening"] if slug in ("svn-lening", "koopregelingen") else []) + (["verzilverlening"] if slug in ("svn-lening", "woning-levensloopbestendig-maken", "opeethypotheek") else []) + (["blijverslening"] if slug in ("svn-lening", "woning-levensloopbestendig-maken", "mantelzorgwoning") else []) + (["overwaardeconstructies"] if slug in ("opeethypotheek", "deelverkoop", "verkoop-en-terughuur", "omgekeerde-familiehypotheek", "erfpacht") else []) + [TAGPAGINA[t] for t in o["tags"] if t in TAGPAGINA] + ["alternatieven-voor-een-hypotheek"]
     body += '  <h2>Verwante onderwerpen</h2>\n  %s\n' % links(rel)
     schrijf(slug, pagina(slug, title, desc, h1, intro, body, vragen))
 
@@ -234,6 +235,7 @@ css_sub = css.replace('url(fonts/', 'url(/fonts/') + '''
 .tekst h2{font-family:var(--sans);font-stretch:85%;font-weight:700;font-size:1.6rem;line-height:1.2;margin:1.9em 0 .5em;letter-spacing:0}
 .tekst>p,.tekst>ul{margin:0 0 1em}.tekst li{margin:.35em 0}
 .tekst a{color:var(--ink);text-underline-offset:3px}
+.tekst .tbl{margin:0 0 1em}.tekst .tbl td:first-child a{font-weight:700}
 .kort{border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:24px;padding:22px 26px;background:#fff}
 .kort h2{margin:0 0 .4em;font-size:1.25rem}.kort ul{margin:0;padding-left:1.1em}
 .rels{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}

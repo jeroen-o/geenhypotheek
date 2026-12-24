@@ -122,6 +122,7 @@ input:focus,select:focus,textarea:focus{outline:2.5px solid var(--ink);outline-o
 .tbl tr:last-child td{border-bottom:0}
 .tbl td:first-child{font-weight:700;font-stretch:85%;font-size:1.1rem;width:32%}
 .tbl.t3 table{min-width:700px}.tbl.t3 td:first-child{width:22%}
+.tbl.t4 table{min-width:760px}.tbl.t4 td:first-child{width:34%;font-size:1rem}.tbl.t5 table{min-width:860px}.tbl.t5 td:first-child{width:20%}.tbl.t5 td,.tbl.t4 td{font-size:.97rem}
 
 /* faq */
 #faq .wrap{max-width:920px!important}
@@ -208,6 +209,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.18);margin-top:44px;padding
 .tekst h2{font-family:var(--sans);font-stretch:85%;font-weight:700;font-size:1.6rem;line-height:1.2;margin:1.9em 0 .5em;letter-spacing:0}
 .tekst>p,.tekst>ul{margin:0 0 1em}.tekst li{margin:.35em 0}
 .tekst a{color:var(--ink);text-underline-offset:3px}
+.tekst .tbl{margin:0 0 1em}.tekst .tbl td:first-child a{font-weight:700}
 .kort{border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:24px;padding:22px 26px;background:#fff}
 .kort h2{margin:0 0 .4em;font-size:1.25rem}.kort ul{margin:0;padding-left:1.1em}
 .rels{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
