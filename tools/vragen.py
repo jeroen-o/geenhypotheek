@@ -323,4 +323,18 @@ VRAGEN = {
  "Als ik huur: geeft mijn verhuurder toestemming voor de aanpassingen?",
  "Mag ik boetevrij extra aflossen?",
  "Wat gebeurt er met de lening als ik verhuis of de woning verkoop?"]),
+"familiewoning": ("een familiewoning", [
+ "Valt onze familieband onder de regeling (eerste graad of pleegzorg), en hoe legt de gemeente dat uit?",
+ "Past een familiewoning op ons achtererf, gelet op de bijgebouwen die er al staan?",
+ "Bouwen we nieuw, plaatsen we een verplaatsbare unit of gebruiken we een bestaand bijgebouw?",
+ "Wat doet dicht bij elkaar wonen met de verhoudingen in de familie?",
+ "Wat kost de woning inclusief fundering, aansluitingen en plaatsing?",
+ "Wie betaalt, en hoe leggen we de inbreng vast als de woning op andermans grond staat?",
+ "Wat betekent het voor toeslagen, AOW, de WOZ-waarde en box 3?",
+ "Is de woning op ons perceel echt vergunningvrij, of geldt een uitzondering zoals een monument of beschermd gezicht?",
+ "Voldoet de woning aan de bouwtechnische eisen, en wie is daarvoor verantwoordelijk?",
+ "Stemt de geldverstrekker van de hoofdwoning in met de bouw?",
+ "Krijgt de woning een eigen huisnummer en eigen aansluitingen?",
+ "Wat regelt het omgevingsplan als de familierelatie eindigt?",
+ "Wat gebeurt er met de familiewoning als de hoofdwoning wordt verkocht of iemand overlijdt?"]),
 }
