@@ -7,7 +7,11 @@ from teksten import EXTRA
 from vragen import VRAGEN
 
 BASE = "https://geenhypotheek.nl"
-DATUM, DATUM_ISO = "24 december 2026", "2026-12-24"
+import datetime as _dt
+_MND = "januari februari maart april mei juni juli augustus september oktober november december".split()
+_NU = _dt.date.today()
+DATUM, DATUM_ISO = "%d %s %d" % (_NU.day, _MND[_NU.month-1], _NU.year), _NU.isoformat()
+PUBL_ISO = "2026-12-24"
 src = open("index.html", encoding="utf-8").read()
 
 # ---------- bronnen uit index.html ----------
@@ -52,7 +56,7 @@ O = [
  ("erfpacht","verkoop van de grond met erfpacht","Erfpacht: de grond verkopen en terugkrijgen in erfpacht","Erfpacht: grond verkopen, canon en financiering","Je verkoopt de grond onder je woning en krijgt die in erfpacht terug. Lees hoe het werkt, wat de canon kost en wat het betekent voor je hypotheek.",["Wat is erfpacht"]),
  ("opeethypotheek","een opeethypotheek","Opeethypotheek: overwaarde opnemen zonder maandlasten","Opeethypotheek: hoe werkt het en wat zijn de risico's?","Met een opeethypotheek neem je overwaarde op zonder maandlasten. Lees hoe het werkt, wat het kost, welke vormen er zijn en wat het betekent voor je erfenis.",["Wat is een opeethypotheek?"]),
  ("overbruggingsfinanciering","een overbruggingsfinanciering","Overbruggingsfinanciering: kopen voordat je huis verkocht is","Overbruggingsfinanciering: uitleg en risico's","Met een overbruggingsfinanciering gebruik je de overwaarde van je huidige woning voor je nieuwe huis. Lees hoe het werkt en wat de risico's zijn.",[]),
- ("huurkoop","huurkoop","Huurkoop van een woning: betalen in termijnen","Huurkoop van een woning: hoe werkt het?","Bij huurkoop betaal je de koopsom van een woning in termijnen en word je later eigenaar. Lees hoe het wettelijk geregeld is, wat het kost en wat de risico's zijn.",["Wat is huurkoop van een woning?"]),
+ ("huurkoop","huurkoop","Huurkoop van een woning: betalen in termijnen","Huurkoop van een woning: hoe werkt het?","Bij huurkoop betaal je de koopsom van een woning in termijnen en word je later eigenaar. Lees hoe het wettelijk geregeld is, wat het kost en wat je risico is.",["Wat is huurkoop van een woning?"]),
  ("koopregelingen","een koopregeling","Koopregelingen met korting: Koopstart, Koopgarant en meer","Koopstart, Koopgarant en andere koopregelingen","Koopregelingen zoals Koopstart en Koopgarant verlagen het bedrag dat je zelf moet financieren. Lees hoe ze werken en wat je bij verkoop afrekent.",[]),
  ("zakelijke-financiering-woning-onderpand","een zakelijke financiering met je woning als onderpand","Zakelijke financiering met je woning als onderpand","Zakelijke lening met eigen woning als onderpand","Als ondernemer kun je de overwaarde van je woning gebruiken als zekerheid voor een zakelijke lening. Lees hoe het werkt en wat je risico is.",[]),
 ]
@@ -93,7 +97,7 @@ ORG = {"@type":"Organization","@id":BASE+"/#organisatie","name":"GeenHypotheek.n
 def pagina(slug, title, desc, h1, intro, body, vragen, kruimel=True):
     url = "%s/%s/" % (BASE, slug)
     graph = [ORG,
-      {"@type":"Article","@id":url+"#artikel","headline":h1,"description":desc,"inLanguage":"nl-NL","datePublished":DATUM_ISO,"dateModified":DATUM_ISO,"mainEntityOfPage":url,"image":BASE+"/og-geenhypotheek.jpg","author":{"@id":BASE+"/#organisatie"},"publisher":{"@id":BASE+"/#organisatie"}},
+      {"@type":"Article","@id":url+"#artikel","headline":h1,"description":desc,"inLanguage":"nl-NL","datePublished":PUBL_ISO,"dateModified":DATUM_ISO,"mainEntityOfPage":url,"image":BASE+"/og-geenhypotheek.jpg","author":{"@id":BASE+"/#organisatie"},"publisher":{"@id":BASE+"/#organisatie"}},
       {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE+"/"}]+([{"@type":"ListItem","position":2,"name":"Onderwerpen","item":BASE+"/onderwerpen/"},{"@type":"ListItem","position":3,"name":h1,"item":url}] if kruimel else [{"@type":"ListItem","position":2,"name":h1,"item":url}])}]
     if vragen:
         graph.append({"@type":"FAQPage","@id":url+"#faq","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":tekst(a)}} for q, a in vragen]})
@@ -287,7 +291,7 @@ def vragenpagina(slug):
             n += 1
             lijst += '<li><b>%d</b><p>%s</p><i></i></li>\n' % (n, e(v))
         lijst += '</ol>\n'
-    graph = [ORG, {"@type":"Article","headline":h1,"description":desc,"inLanguage":"nl-NL","datePublished":DATUM_ISO,"dateModified":DATUM_ISO,"mainEntityOfPage":url,"author":{"@id":BASE+"/#organisatie"},"publisher":{"@id":BASE+"/#organisatie"}},
+    graph = [ORG, {"@type":"Article","headline":h1,"description":desc,"inLanguage":"nl-NL","datePublished":PUBL_ISO,"dateModified":DATUM_ISO,"mainEntityOfPage":url,"author":{"@id":BASE+"/#organisatie"},"publisher":{"@id":BASE+"/#organisatie"}},
       {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE+"/"},{"@type":"ListItem","position":2,"name":TITEL[slug],"item":"%s/%s/" % (BASE, slug)},{"@type":"ListItem","position":3,"name":h1,"item":url}]},
       {"@type":"ItemList","name":h1,"numberOfItems":20,"itemListElement":[{"@type":"ListItem","position":i+1,"name":v} for i, v in enumerate([v for g in groepen for v in g[1]])]}]
     return h1, desc, f"""<!DOCTYPE html>
