@@ -78,6 +78,10 @@ S = [
  ("verduurzamen-zonder-hypotheek","Verduurzamen zonder je hypotheek te verhogen","Woning verduurzamen zonder hogere hypotheek","Isolatie, een warmtepomp of zonnepanelen financieren zonder je hypotheek te verhogen: lees welke leningen en subsidies er zijn.",["Kan ik verduurzamen"],[5],"Opties die kunnen helpen",None,None,["uitbouw-financieren-zonder-hypotheek"]),
  ("werkgeverslening","Werkgeverslening voor een woning","Werkgeverslening voor je woning: hoe werkt het?","Kan je werkgever je een lening geven voor een woning? Lees hoe een werkgeverslening werkt en waar je fiscaal op moet letten.",["Kan mijn werkgever"],[2],"Vergelijkbare optie",None,None,["alternatieven-voor-een-hypotheek"]),
  ("bijzondere-woning-financieren","Een woonboot, recreatiewoning of woon-werkpand financieren","Woonboot, recreatiewoning of woon-werkpand financieren","Een woonboot, recreatiewoning of woon-werkpand financieren kan, maar bij minder geldverstrekkers. Lees waar je rekening mee moet houden.",["Kan ik een woonboot"],[0,1],"Opties die kunnen helpen",None,None,["alternatieven-voor-een-hypotheek"]),
+ ("starters","Starters: toch een huis kopen als de bank te weinig leent","Starters zonder genoeg hypotheek: alle opties","Kun je als starter niet genoeg lenen voor een woning? Bekijk de routes: Starterslening, koopregelingen, hulp van ouders, samen kopen en huurkoop.",[],[2,11,10,18,17,0],"Opties voor starters",None,None,["starterslening","hypotheek-zzp-of-tijdelijk-contract","hypotheek-afgewezen"]),
+ ("doorstromers","Doorstromers: verhuizen als de financiering niet rondkomt","Doorstromers: opties als de hypotheek niet rondkomt","Wil je verhuizen maar krijg je de financiering niet rond? Lees over overbrugging, je hypotheek meenemen, restschuld en andere routes voor doorstromers.",[],[16,0,2,14],"Opties voor doorstromers",None,None,["restschuld","scheiden-en-hypotheek","overwaarde-opnemen"]),
+ ("senioren","Senioren: overwaarde gebruiken of anders gaan wonen","Senioren en hypotheek: overwaarde en woonopties","Met pensioen en veel overwaarde, maar geen ruimte bij de bank? Bekijk de routes voor senioren om te blijven wonen of anders te gaan wonen.",[],[15,13,12,3,6,7],"Opties voor senioren",None,None,["te-oud-voor-een-hypotheek","aflossingsvrije-hypotheek-loopt-af","overwaardeconstructies","familiewoning"]),
+ ("ondernemers","Ondernemers en zzp'ers: een woning financieren of overwaarde gebruiken","Ondernemers en zzp'ers: hypotheek en financiering","Als ondernemer of zzp'er geen standaard hypotheek? Bekijk de routes voor een eigen woning en voor het vrijmaken van geld voor je bedrijf.",[],[0,19,4,1,2,11],"Opties voor ondernemers",None,None,["hypotheek-zzp-of-tijdelijk-contract","hypotheek-met-bkr"]),
  ("familiewoning","Familiewoning: vergunningvrij wonen bij familie vanaf 2027","Familiewoning 2027: regels, voorwaarden en financiering","Vanaf 1 januari 2027 mag je onder voorwaarden vergunningvrij een familiewoning op je achtererf bouwen. Lees wie er mag wonen en welke regels gelden.",["Wat is een familiewoning"],[7,9,8,10],"Verwante woonvormen",None,None,["alternatieven-voor-een-hypotheek"]),
  ("starterslening","Starterslening: extra lenen als starter via je gemeente","Starterslening: voorwaarden, aanvragen en risico's","Met de Starterslening van SVn en je gemeente overbrug je het verschil tussen koopprijs en maximale hypotheek. Lees hoe het werkt en wie in aanmerking komt.",["Wat is een Starterslening?"],[5,18,2,11],"Andere opties voor starters",None,None,["hypotheek-afgewezen","alternatieven-voor-een-hypotheek"]),
  ("verzilverlening","Verzilverlening: je woning aanpassen met overwaarde, zonder maandlasten","Verzilverlening: voorwaarden, aanvragen en risico's","Met de Verzilverlening van SVn en je gemeente gebruik je overwaarde om je woning aan te passen of te verduurzamen, zonder maandlasten. Lees hoe het werkt.",["Wat is een Verzilverlening?"],[5,6,15,3],"Vergelijkbare opties",None,None,["blijverslening","overwaarde-opnemen","te-oud-voor-een-hypotheek","verduurzamen-zonder-hypotheek"]),
@@ -205,7 +209,6 @@ for i, (slug, naam, h1, title, desc, fq) in enumerate(O):
 
 for slug, h1, title, desc, fq, opts, optkop, sec, seckop, rel in S:
     vragen = [faq(p) for p in fq]
-    q0, a0 = vragen[0]
     intro = '<p class="lead">%s</p>' % html.escape(desc)
     body = ''
     for q, a in vragen:
@@ -343,6 +346,43 @@ for slug in VRAGEN:
 body = '  <div class="rels">%s</div>\n' % ''.join('<a class="rel" href="/%s/20-vragen/"><b>%s</b><span>Lees, print of download de vragenlijst.</span></a>' % (s_, html.escape(h)) for s_, h in VLIJST)
 schrijf("vragenlijsten", pagina("vragenlijsten", "Vragenlijsten: 20 vragen per oplossing", "Voor elke oplossing een vragenlijst met de 20 vragen die je stelt voordat je kiest. Lees, print of download ze en neem ze mee naar je adviseur.", "Vragenlijsten: 20 vragen per oplossing", '<p class="lead">Voor elke oplossing staan hier de 20 vragen die je stelt voordat je kiest. Je kunt elke lijst lezen, printen, als PDF bewaren en downloaden.</p>', body, [], kruimel=False))
 
+# ---------- keuzehulp ----------
+KH = {o[0]: (OPT[i]["t"], OPT[i]["d"]) for i, o in enumerate(O)}
+KH.update({x[0]: (x[1], x[3]) for x in S})
+_V = [("wie","Wat past het best bij jou?",0,[("starter","Ik koop voor het eerst"),("doorstromer","Ik heb een koopwoning en wil verhuizen"),("senior","Ik ben 60 jaar of ouder"),("ondernemer","Ik ben ondernemer of zzp'er"),("anders","Geen van deze")]),
+ ("doel","Wat wil je bereiken?",0,[("kopen","Een woning kopen"),("overwaarde","Overwaarde opnemen"),("blijven","In mijn huis kunnen blijven"),("aanpassen","Mijn woning verbouwen of aanpassen"),("familie","Bij of met familie wonen")]),
+ ("knel","Waar loop je op vast? Je kunt meer antwoorden kiezen.",1,[("inkomen","Mijn inkomen is te laag"),("flex","Mijn inkomen is niet standaard"),("bkr","Een BKR-registratie"),("leeftijd","Mijn leeftijd of pensioen"),("geld","Te weinig eigen geld"),("scheiding","Een scheiding"),("aflos","Mijn aflossingsvrije hypotheek loopt af"),("achter","Een betalingsachterstand"),("rest","Een restschuld"),("weetniet","Dat weet ik niet")]),
+ ("ow","Heb je een koopwoning met overwaarde?",0,[("ja","Ja"),("nee","Nee, of ik huur"),("weetniet","Dat weet ik niet")]),
+ ("fam","Kan familie je helpen?",0,[("geld","Ja, met geld"),("samen","Ja, door mee te tekenen of samen te wonen"),("nee","Nee")])]
+kh_form = ''.join('  <fieldset><legend>%d. %s</legend>%s</fieldset>\n' % (n + 1, html.escape(v[1]), ''.join('<label class="pil"><input type="%s" name="%s" value="%s"><span>%s</span></label>' % ("checkbox" if v[2] else "radio", v[0], a, html.escape(t)) for a, t in v[3])) for n, v in enumerate(_V))
+kh_js = """
+var D=__D__;
+var W={wie:{starter:{starterslening:3,koopregelingen:2,familiehypotheek:2,'borg-staan-en-mee-tekenen':2,'samen-kopen':2,huurkoop:1},doorstromer:{overbruggingsfinanciering:3,'specialistische-geldverstrekker':1,familiehypotheek:1},senior:{opeethypotheek:2,deelverkoop:2,'verkoop-en-terughuur':1,'omgekeerde-familiehypotheek':2,verzilverlening:1,blijverslening:1},ondernemer:{'specialistische-geldverstrekker':3,'zakelijke-financiering-woning-onderpand':1}},
+doel:{kopen:{'specialistische-geldverstrekker':2,familiehypotheek:2,'borg-staan-en-mee-tekenen':1,'samen-kopen':1,starterslening:1,koopregelingen:1,huurkoop:1,erfpacht:1},overwaarde:{opeethypotheek:3,deelverkoop:2,'verkoop-en-terughuur':1,'omgekeerde-familiehypotheek':2,verzilverlening:2,erfpacht:1},blijven:{deelverkoop:2,'verkoop-en-terughuur':2,'omgekeerde-familiehypotheek':2,familiehypotheek:2,'borg-staan-en-mee-tekenen':1,'specialistische-geldverstrekker':1},aanpassen:{blijverslening:3,verzilverlening:3,'woning-levensloopbestendig-maken':2,'omgekeerde-familiehypotheek':1},familie:{familiewoning:3,kangoeroewoning:3,mantelzorgwoning:2,'woning-splitsen':2,'samen-kopen':1}},
+knel:{inkomen:{'borg-staan-en-mee-tekenen':2,familiehypotheek:2,'samen-kopen':2,starterslening:1,koopregelingen:1},flex:{'specialistische-geldverstrekker':3,'borg-staan-en-mee-tekenen':1},bkr:{'specialistische-geldverstrekker':2,familiehypotheek:2},leeftijd:{opeethypotheek:1,deelverkoop:1,'omgekeerde-familiehypotheek':1},geld:{familiehypotheek:2,starterslening:2,koopregelingen:2,erfpacht:1},scheiding:{familiehypotheek:1,'borg-staan-en-mee-tekenen':1,'specialistische-geldverstrekker':1},aflos:{opeethypotheek:2,deelverkoop:1,'omgekeerde-familiehypotheek':1}},
+ow:{ja:{opeethypotheek:1,deelverkoop:1,overbruggingsfinanciering:1}},
+fam:{geld:{familiehypotheek:3,'omgekeerde-familiehypotheek':2},samen:{'borg-staan-en-mee-tekenen':2,'samen-kopen':2,kangoeroewoning:2,familiewoning:2}}};
+var UIT={ow:{nee:['opeethypotheek','deelverkoop','verkoop-en-terughuur','verzilverlening','omgekeerde-familiehypotheek','overbruggingsfinanciering']},fam:{nee:['familiehypotheek','omgekeerde-familiehypotheek','borg-staan-en-mee-tekenen','samen-kopen','kangoeroewoning','familiewoning','mantelzorgwoning']}};
+var SIT={wie:{starter:'starters',doorstromer:'doorstromers',senior:'senioren',ondernemer:'ondernemers'},knel:{flex:'hypotheek-zzp-of-tijdelijk-contract',bkr:'hypotheek-met-bkr',leeftijd:'te-oud-voor-een-hypotheek',scheiding:'scheiden-en-hypotheek',aflos:'aflossingsvrije-hypotheek-loopt-af',achter:'betalingsachterstand-hypotheek',rest:'restschuld',inkomen:'hypotheek-afgewezen',weetniet:'hypotheek-afgewezen'},doel:{overwaarde:'overwaardeconstructies'}};
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function kaart(s){return '<a class="rel" href="/'+s+'/"><b>'+esc(D[s][0])+'</b><span>'+esc(D[s][1])+'</span></a>'}
+document.getElementById('kh').addEventListener('submit',function(ev){ev.preventDefault();
+ var f=new FormData(this),P={},weg={},sit=[],n=0,k,a,m,i,x;
+ ['wie','doel','knel','ow','fam'].forEach(function(k){f.getAll(k).forEach(function(a){n++;m=(W[k]||{})[a]||{};for(x in m)P[x]=(P[x]||0)+m[x];((UIT[k]||{})[a]||[]).forEach(function(s){weg[s]=1});x=(SIT[k]||{})[a];if(x&&sit.indexOf(x)<0)sit.push(x)})});
+ var u=document.getElementById('khuit');
+ if(!n){u.innerHTML='<p class="notice">Kies eerst bij een of meer vragen een antwoord.</p>';u.hidden=false;return}
+ if(f.get('wie')!=='starter')weg.starterslening=1;
+ var top=Object.keys(P).filter(function(s){return !weg[s]&&P[s]>1}).sort(function(a,b){return P[b]-P[a]}).slice(0,4);
+ var h='<h2>Richtingen om te verkennen</h2>';
+ if(f.getAll('knel').indexOf('achter')>=0)h+='<p class="notice"><b>Eerst dit.</b> Neem bij een betalingsachterstand eerst contact op met je geldverstrekker en met de schuldhulpverlening van je gemeente, voordat je een nieuwe financiering zoekt.</p>';
+ h+=top.length?'<p>Op basis van je antwoorden zijn dit de onderwerpen die het vaakst bij zo’n situatie passen. Het is een algemene wegwijzer en geen advies: of een oplossing voor jou beschikbaar en verstandig is, beoordeelt een adviseur.</p><div class="rels">'+top.map(kaart).join('')+'</div>':'<p>Bij deze combinatie van antwoorden is er geen duidelijke richting aan te wijzen. Bekijk <a href="/onderwerpen/">alle onderwerpen</a> of bespreek je situatie in een gratis eerste gesprek.</p>';
+ if(sit.length)h+='<h2>Lees ook over jouw situatie</h2><div class="rels">'+sit.map(kaart).join('')+'</div>';
+ u.innerHTML=h;u.hidden=false;u.scrollIntoView({behavior:'smooth',block:'start'})});
+document.getElementById('kh').addEventListener('reset',function(){var u=document.getElementById('khuit');u.hidden=true;u.innerHTML=''});
+""".replace('__D__', json.dumps(KH, ensure_ascii=False))
+kh_body = '  <form id="kh" class="kh">\n' + kh_form + '  <p><button class="btn btn-green" type="submit">Toon mijn richtingen</button> <button class="btn btn-ghost" type="reset">Opnieuw</button></p>\n  </form>\n  <noscript><p class="notice">De keuzehulp werkt met JavaScript. Bekijk anders <a href="/onderwerpen/">alle onderwerpen</a>.</p></noscript>\n  <div id="khuit" aria-live="polite" hidden></div>\n  <p class="notice"><b>Goed om te weten.</b> De keuzehulp slaat niets op en verstuurt geen gegevens; je antwoorden blijven in je eigen browser. De uitkomst is een algemene wegwijzer en geen persoonlijk advies. GeenHypotheek.nl geeft zelf geen advies.</p>\n  <script>' + kh_js + '</script>\n'
+schrijf("keuzehulp", pagina("keuzehulp", "Keuzehulp: welke alternatieven passen bij jouw situatie?", "Beantwoord vijf korte vragen en zie welke alternatieven voor een standaard hypotheek het vaakst bij jouw situatie passen. Zonder gegevens achter te laten.", "Keuzehulp: wat past bij jouw situatie?", '<p class="lead">Vijf korte vragen. Daarna zie je welke onderwerpen bij jouw situatie passen en waar je verder kunt lezen. Je hoeft geen gegevens achter te laten.</p>', kh_body, [], kruimel=False))
+
 # ---------- site.css ----------
 css_sub = css.replace('url(fonts/', 'url(/fonts/') + '''
 /* onderwerppagina's */
@@ -369,12 +409,18 @@ css_sub = css.replace('url(fonts/', 'url(/fonts/') + '''
 .tekst .notice{margin:1em 0 0}
 .cta{margin-top:36px;border-radius:32px;padding:32px;background:linear-gradient(120deg,var(--blauw),var(--lav))}
 .cta h2{margin:0 0 .3em}.cta p{margin:0 0 1em}.cta .btn{margin:0 8px 8px 0}.tekst .cta a.btn-green{color:#fff}
+.kh fieldset{border:1px solid var(--line);border-radius:24px;padding:18px 22px 20px;margin:0 0 16px;background:#fff;min-width:0}
+.kh legend{font-weight:700;font-stretch:85%;font-size:1.2rem;padding:0 8px}
+.pil{display:inline-flex;margin:8px 8px 0 0;cursor:pointer}.pil input{position:absolute;opacity:0;width:1px;height:1px}
+.pil span{border:1px solid var(--line);border-radius:999px;padding:10px 18px;background:#fff;font-weight:600}
+.pil input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}.pil input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}.pil:hover span{border-color:var(--ink)}
+#khuit{margin:8px 0 28px;scroll-margin-top:90px}#khuit h2:first-child{margin-top:.6em}
 @media (max-width:640px){.sub .kop{border-radius:0 0 44px 44px;padding:28px 0 40px}.rels{grid-template-columns:1fr}.cta{padding:24px}}
 '''
 open("site.css", "w", encoding="utf-8").write(css_sub)
 
 # ---------- sitemap, llms.txt ----------
-alle = ["onderwerpen", "vragenlijsten"] + [s[0] for s in S] + [o[0] for o in O] + [v[0] + "/20-vragen" for v in VLIJST]
+alle = ["keuzehulp", "onderwerpen", "vragenlijsten"] + [s[0] for s in S] + [o[0] for o in O] + [v[0] + "/20-vragen" for v in VLIJST]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 sm += '  <url><loc>%s/</loc><lastmod>%s</lastmod></url>\n' % (BASE, DATUM_ISO)
 sm += ''.join('  <url><loc>%s/%s/</loc><lastmod>%s</lastmod></url>\n' % (BASE, s, DATUM_ISO) for s in alle)
@@ -385,7 +431,7 @@ ll += 'Kosten: het eerste korte gesprek is gratis. De intake van een dossier kos
 ll += '## Situaties en vragen\n\n' + ''.join('- [%s](%s/%s/): %s\n' % (s[1], BASE, s[0], s[3]) for s in S)
 ll += '\n## Financieringsopties\n\n' + ''.join('- [%s](%s/%s/): %s Let op: %s\n' % (OPT[i]["t"], BASE, o[0], OPT[i]["d"], OPT[i]["w"]) for i, o in enumerate(O))
 ll += '\n## Vragenlijsten (20 vragen per oplossing)\n\n' + ''.join('- [%s](%s/%s/20-vragen/)\n' % (h, BASE, s_) for s_, h in VLIJST)
-ll += '\n## Overig\n\n- [Alle onderwerpen](%s/onderwerpen/)\n- [Homepage met alle veelgestelde vragen](%s/)\n- [Privacyverklaring](%s/privacy.html)\n' % (BASE, BASE, BASE)
+ll += '\n## Overig\n\n- [Keuzehulp](%s/keuzehulp/)\n- [Alle onderwerpen](%s/onderwerpen/)\n- [Homepage met alle veelgestelde vragen](%s/)\n- [Privacyverklaring](%s/privacy.html)\n' % (BASE, BASE, BASE, BASE)
 open("llms.txt", "w", encoding="utf-8").write(ll)
 open("robots.txt", "w").write("User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: %s/sitemap.xml\n" % BASE)
 
